@@ -240,6 +240,9 @@
             "pl": "G-Homa WiFi plugs",
             "uk": "G-Homa WiFi plugs",
             "zh-cn": "G-Homa WiFi plugs"
+        },
+        adminUI: {
+             "config": "html"
         }
     },
     "native": {
