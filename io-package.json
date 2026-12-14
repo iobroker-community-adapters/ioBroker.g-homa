@@ -241,7 +241,7 @@
             "uk": "G-Homa WiFi plugs",
             "zh-cn": "G-Homa WiFi plugs"
         },
-        adminUI: {
+        "adminUI": {
              "config": "html"
         }
     },
