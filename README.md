@@ -28,6 +28,7 @@ This adapter would not have been possible without the great work of @AlCalzone (
 - (bluefox) The selected network interface is saved by the configuration dialog
 - (bluefox) The adapter no longer redirects the console output and no longer exits the whole process on errors (compact mode)
 - (bluefox) The command server is not started any more if the adapter was stopped during its start
+- (bluefox) The WiFi key is stored encrypted now. A key stored in plain text is encrypted when the adapter starts for the first time after the update, so start it once before you open its configuration
 - (bluefox) `setup.js`: `--ignore`/`--restore` work, numeric WiFi keys keep leading zeros, `--interface` is optional again
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now

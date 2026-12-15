@@ -253,6 +253,12 @@
         "serverPort": 50000,
         "networkInterfaceIndex": 0
     },
+    "protectedNative": [
+        "wifiKey"
+    ],
+    "encryptedNative": [
+        "wifiKey"
+    ],
     "objects": [],
     "instanceObjects": [
         {

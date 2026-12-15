@@ -16,6 +16,9 @@ const RESPONSES = {
 /** A plug is considered to be online if it reported within this time after the adapter start */
 const ALIVE_TIMEOUT = 60_000;
 
+/** js-controller and admin put this in front of every value they encrypt, as long as the system secret allows AES */
+const AES_PREFIX = '$/aes-192-cbc:';
+
 function escapeHtml(text: string): string {
     return text
         .replace(/&/g, '&amp;')
@@ -56,6 +59,12 @@ class GHomaAdapter extends utils.Adapter {
     }
 
     private async onReady(): Promise<void> {
+        try {
+            await this.migrateWifiKey();
+        } catch (e) {
+            this.log.warn(`Cannot encrypt the stored WiFi key: ${(e as Error).message}`);
+        }
+
         // Objekte zurücksetzen
         await this.setStateAsync('info.inclusionOn', false, true);
 
@@ -134,6 +143,39 @@ class GHomaAdapter extends utils.Adapter {
 
         // watch states
         this.subscribeStates('*');
+    }
+
+    /**
+     * Up to 0.5.3 the WiFi key was stored in plain text. Now it is listed in `encryptedNative`: admin decrypts it for
+     * the dialog and encrypts it on save, js-controller decrypts it into `this.config`. A key that is still plain text
+     * would come out of the decryption as garbage, so it is encrypted here once.
+     */
+    private async migrateWifiKey(): Promise<void> {
+        const id = `system.adapter.${this.namespace}`;
+        const instanceObj = (await this.getForeignObjectAsync(id)) as ioBroker.InstanceObject | null | undefined;
+        // the raw value: `this.config.wifiKey` has already been run through the decryption
+        const wifiKey: unknown = instanceObj?.native.wifiKey;
+        if (
+            !instanceObj?.encryptedNative?.includes('wifiKey') ||
+            typeof wifiKey !== 'string' ||
+            !wifiKey ||
+            wifiKey.startsWith(AES_PREFIX)
+        ) {
+            return;
+        }
+        const systemConfig = await this.getForeignObjectAsync('system.config');
+        const secret: unknown = systemConfig?.native.secret;
+        if (typeof secret !== 'string' || !/^[0-9a-f]{48}$/.test(secret)) {
+            // With such a secret every value is encrypted without a prefix (legacy format),
+            // so a plain-text key cannot be told from an encrypted one.
+            this.log.debug('The system secret does not allow AES: the WiFi key is left as it is');
+            return;
+        }
+        this.config.wifiKey = wifiKey;
+        instanceObj.native.wifiKey = this.encrypt(secret, wifiKey);
+        this.log.info('The WiFi key is stored encrypted from now on');
+        // js-controller restarts the instance because its configuration changed
+        await this.setForeignObjectAsync(id, instanceObj);
     }
 
     private onPlugAlive(id: string, alive: boolean): void {

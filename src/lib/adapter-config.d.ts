@@ -3,7 +3,10 @@
 declare global {
     namespace ioBroker {
         interface AdapterConfig {
-            /** WiFi key (PSK) that is sent to new plugs during the inclusion. Stored in plain text. */
+            /**
+             * WiFi key (PSK) that is sent to new plugs during the inclusion. Listed in `encryptedNative`:
+             * stored encrypted, decrypted here. Up to 0.5.3 it was stored in plain text, see `migrateWifiKey()`.
+             */
             wifiKey: string;
             /**
              * TCP port of the local command server that the plugs connect to.

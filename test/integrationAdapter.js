@@ -1,6 +1,7 @@
 'use strict';
 
 const assert = require('node:assert');
+const crypto = require('node:crypto');
 const path = require('node:path');
 const { tests } = require('@iobroker/testing');
 
@@ -48,6 +49,44 @@ tests.integration(path.join(__dirname, '..'), {
                     assert.ok(Array.isArray(resp));
                     resp.forEach((item, i) => assert.strictEqual(item.value, i));
                 });
+            });
+        });
+
+        suite('A WiFi key stored in plain text (up to 0.5.3)', getHarness => {
+            it('Should be stored encrypted after the start', async function () {
+                this.timeout(30_000);
+                const harness = getHarness();
+                const id = 'system.adapter.g-homa.0';
+                const plainKey = '0123456789 Schlüssel';
+
+                // Written past `changeAdapterConfig()` on purpose, which would encrypt the key
+                const obj = await harness.objects.getObjectAsync(id);
+                assert.deepStrictEqual(obj.encryptedNative, ['wifiKey']);
+                obj.native.wifiKey = plainKey;
+                await harness.objects.setObjectAsync(id, obj);
+
+                await harness.startAdapterAndWait();
+                // the instance is "alive" before onReady() has run, so wait for the migration
+                let stored = plainKey;
+                for (let i = 0; i < 50 && stored === plainKey; i++) {
+                    await new Promise(resolve => setTimeout(resolve, 200));
+                    stored = (await harness.objects.getObjectAsync(id)).native.wifiKey;
+                }
+                assert.ok(stored.startsWith('$/aes-192-cbc:'), `not encrypted: ${stored}`);
+
+                // decrypted like js-controller and admin do it, the plain key must come back
+                const { secret } = (await harness.objects.getObjectAsync('system.config')).native;
+                const [, iv, encrypted] = stored.split(':');
+                const decipher = crypto.createDecipheriv(
+                    'aes-192-cbc',
+                    Buffer.from(secret, 'hex'),
+                    Buffer.from(iv, 'hex'),
+                );
+                const decrypted = Buffer.concat([
+                    decipher.update(Buffer.from(encrypted, 'hex')),
+                    decipher.final(),
+                ]).toString('utf8');
+                assert.strictEqual(decrypted, plainKey);
             });
         });
 

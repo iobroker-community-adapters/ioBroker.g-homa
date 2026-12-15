@@ -42,10 +42,13 @@ There is deliberately **no `prepare` script** — `npm ci`/`npm install` does no
 
 ### Startup (`onReady`)
 
-1. `info.inclusionOn` is reset to `false`.
-2. The own IP is `getOwnIpAddresses()[networkInterfaceIndex]`. An invalid index logs an error and the adapter stays idle. The same index goes into `GHomaOptions` for `Manager`/`Discovery`, which pick the broadcast address by it — the order of the list must not change.
-3. `readPlugs()` restores known plugs from the `device` objects (`native.type/firmware/shortmac/mac`) and their `info.*` states; a plug counts as online if `info.lastSeen` is younger than 60 s.
-4. `Server(serverPort)` starts; on `server started` the adapter runs `configurePlugs()`: a `Manager` broadcasts `findAllPlugs()` and points every plug at `ownIP:serverPort`.
+1. `migrateWifiKey()`: a WiFi key still stored in plain text (up to 0.5.3) is encrypted once, see below.
+2. `info.inclusionOn` is reset to `false`.
+3. The own IP is `getOwnIpAddresses()[networkInterfaceIndex]`. An invalid index logs an error and the adapter stays idle. The same index goes into `GHomaOptions` for `Manager`/`Discovery`, which pick the broadcast address by it — the order of the list must not change.
+4. `readPlugs()` restores known plugs from the `device` objects (`native.type/firmware/shortmac/mac`) and their `info.*` states; a plug counts as online if `info.lastSeen` is younger than 60 s.
+5. `Server(serverPort)` starts; on `server started` the adapter runs `configurePlugs()`: a `Manager` broadcasts `findAllPlugs()` and points every plug at `ownIP:serverPort`.
+
+`wifiKey` is listed in `protectedNative` and `encryptedNative`: admin decrypts it for the dialog and encrypts it on save, js-controller decrypts it into `this.config`. The adapter itself never reads `this.config.wifiKey` — the dialog sends the key with the `inclusion` message. Up to 0.5.3 the key was stored in plain text, which the decryption would turn into garbage; `migrateWifiKey()` reads the raw instance object and, if the key lacks the `$/aes-192-cbc:` prefix, writes it back encrypted (js-controller then restarts the instance once). A system secret that is not 48 hex digits makes js-controller and admin fall back to the legacy format without a prefix; then a plain key cannot be told from an encrypted one and nothing is migrated.
 
 `serverPort` and `networkInterfaceIndex` were stored as **strings** by the old HTML dialog; the code converts them with `Number()`/`parseInt()` and existing instances keep working.
 
