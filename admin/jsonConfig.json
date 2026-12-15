@@ -1,0 +1,115 @@
+{
+    "i18n": true,
+    "type": "panel",
+    "items": {
+        "_logo": {
+            "type": "staticImage",
+            "src": "g-homa.png",
+            "style": {
+                "width": "64px"
+            },
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        },
+        "serverPort": {
+            "type": "number",
+            "label": "Server port",
+            "min": 1,
+            "max": 65535,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 4,
+            "lg": 3,
+            "xl": 3
+        },
+        "wifiKey": {
+            "type": "password",
+            "label": "WiFi key",
+            "help": "This is necessary to include new devices into the network",
+            "visible": true,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 4,
+            "lg": 3,
+            "xl": 3
+        },
+        "networkInterfaceIndex": {
+            "type": "selectSendTo",
+            "label": "Network Interface",
+            "help": "If you have multiple network interfaces, you can select the correct one",
+            "command": "getNetworkInterfaces",
+            "manual": true,
+            "noTranslation": true,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 4,
+            "lg": 3,
+            "xl": 3
+        },
+        "_devicesHeader": {
+            "type": "header",
+            "text": "Manage devices",
+            "size": 4,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        },
+        "_addDevice": {
+            "type": "sendTo",
+            "label": "add device",
+            "command": "inclusion",
+            "jsonData": "{\"psk\": \"${data.wifiKey}\"}",
+            "variant": "contained",
+            "disabled": "!data.wifiKey",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 4,
+            "lg": 3,
+            "xl": 3
+        },
+        "_inclusionOn": {
+            "type": "state",
+            "oid": "info.inclusionOn",
+            "label": "Inclusion mode",
+            "trueText": "please wait...",
+            "falseText": "inactive",
+            "xs": 12,
+            "sm": 12,
+            "md": 4,
+            "lg": 3,
+            "xl": 3
+        },
+        "_noWifiKey": {
+            "type": "staticText",
+            "text": "Please enter the WiFi key!",
+            "hidden": "!!data.wifiKey",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        },
+        "_devices": {
+            "type": "textSendTo",
+            "command": "getDevices",
+            "container": "html",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        }
+    }
+}

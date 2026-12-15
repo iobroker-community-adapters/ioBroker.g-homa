@@ -1,0 +1,13 @@
+{
+    "Server port": "Porta do servidor",
+    "WiFi key": "Chave WiFi",
+    "This is necessary to include new devices into the network": "Isto é necessário para incluir novos dispositivos na rede",
+    "Network Interface": "Interface de rede",
+    "If you have multiple network interfaces, you can select the correct one": "Se você tiver várias interfaces de rede, pode selecionar a correta",
+    "Manage devices": "Gerenciar dispositivos",
+    "add device": "adicionar dispositivo",
+    "Inclusion mode": "Modo de inclusão",
+    "please wait...": "por favor aguarde...",
+    "inactive": "inativo",
+    "Please enter the WiFi key!": "Por favor, digite a chave WiFi!"
+}

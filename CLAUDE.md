@@ -1,0 +1,86 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+`iobroker.g-homa` is an ioBroker adapter for **G-Homa WiFi plugs** (switchable sockets, some with energy measurement). It runs a local TCP command server and reconfigures the plugs to talk to that server instead of the vendor cloud. The protocol itself lives in the npm package [`g-homa`](https://github.com/AlCalzone/node-g-homa) (`Server`, `Manager`, `Discovery`); this adapter only maps it onto ioBroker objects and states.
+
+TypeScript (CommonJS output). Sources live in `src/`, the published/runnable code is the compiled `build/` (`package.json` `main` is `build/main.js`). `build/` is gitignored — always run the build before starting the adapter or the integration tests.
+
+## Commands
+
+```bash
+npm run build                             # tsc -p tsconfig.build.json  -> build/
+npm run watch                             # same in watch mode
+npm run check                             # type check only (tsconfig.json, noEmit)
+npm run lint                              # eslint (@iobroker/eslint-config, flat config)
+npx eslint -c eslint.config.mjs --fix src # autofix + prettier formatting
+
+npm run test:package                      # validates package.json / io-package.json / admin JSON (fast)
+npm run test:integration                  # starts a real js-controller + adapter instance
+npm run translate                         # fills admin/i18n/*.json from en.json
+npm run release-patch                     # @alcalzone/release-script, moves README changelog into io-package news
+```
+
+There is deliberately **no `prepare` script** — `npm ci`/`npm install` does not build. Because `build/` is neither committed nor built on install, `common.nogit` is `true` in `io-package.json`: the adapter can only be installed from npm, not from GitHub. The integration test requires that **no** js-controller is running on the machine, otherwise it aborts with "JS-Controller is already running!".
+
+## Architecture
+
+### Layout
+
+| Path | Content |
+| --- | --- |
+| `src/main.ts` | the whole adapter: one `GHomaAdapter extends utils.Adapter` class |
+| `src/setup.ts` | standalone CLI (`node build/setup.js include|configure …`) to include/configure plugs without ioBroker |
+| `src/lib/network.ts` | `getOwnIpAddresses()` — the list `native.networkInterfaceIndex` indexes into |
+| `src/lib/types.ts` | `KnownPlug`, message response shapes, `ENERGY_MEASUREMENTS` |
+| `src/lib/adapter-config.d.ts` | augments `ioBroker.AdapterConfig` |
+| `admin/jsonConfig.json` | the configuration dialog |
+
+`src/lib/adapter-config.d.ts` is hand-maintained and must be kept in sync with `native` in `io-package.json` **and** with `admin/jsonConfig.json` — nothing generates it.
+
+### Startup (`onReady`)
+
+1. `info.inclusionOn` is reset to `false`.
+2. The own IP is `getOwnIpAddresses()[networkInterfaceIndex]`. An invalid index logs an error and the adapter stays idle. The same index goes into `GHomaOptions` for `Manager`/`Discovery`, which pick the broadcast address by it — the order of the list must not change.
+3. `readPlugs()` restores known plugs from the `device` objects (`native.type/firmware/shortmac/mac`) and their `info.*` states; a plug counts as online if `info.lastSeen` is younger than 60 s.
+4. `Server(serverPort)` starts; on `server started` the adapter runs `configurePlugs()`: a `Manager` broadcasts `findAllPlugs()` and points every plug at `ownIP:serverPort`.
+
+`serverPort` and `networkInterfaceIndex` were stored as **strings** by the old HTML dialog; the code converts them with `Number()`/`parseInt()` and existing instances keep working.
+
+### Objects and states
+
+Per plug, `<PLUGID>` is the plug id in upper case (6 hex digits):
+
+| ID | Notes |
+| --- | --- |
+| `<PLUGID>` | `device`, `native.id` is the lower-case id that `Server.switchPlug()` needs |
+| `<PLUGID>.info.alive/lastSeen/ip/port` | written on every `plug updated`; `alive` also on `plug alive`/`plug dead`, but only if the state already has a value |
+| `<PLUGID>.lastSwitchSource` | `remote`/`local`/`unknown` |
+| `<PLUGID>.state` | the switch; a non-ack write calls `server.switchPlug()` |
+| `<PLUGID>.voltage/current/power/powerFactor` | only created when the plug reports that measurement |
+
+`extendOrCreateObject()` merges instead of overwriting: for `common` the **existing** values win (user-renamed objects keep their names), for `native` the new ones win (firmware may change). It only writes when the JSON actually changed — this avoids log spam with history adapters (0.3.1). The German object names are historic; changing them would only affect new objects anyway.
+
+### Messages (`onMessage`, `common.messagebox`)
+
+| Command | Answer | Used by |
+| --- | --- | --- |
+| `inclusion` `{ psk }` | `{ error: null }`, or `{ error: 'command running' / 'missing parameter "psk"!' }` | `sendTo` button in jsonConfig |
+| `getIPAddresses` | `{ error: null, result: string[] }` | kept for scripts / the old dialog |
+| `getNetworkInterfaces` | `[{ value: index, label: 'index: IP = …' }]` | `selectSendTo` in jsonConfig |
+| `getDevices` | HTML table (name, IP:port, alive) | `textSendTo` in jsonConfig |
+| anything else | `{ error: 'Unknown command!' }` | |
+
+The inclusion sets `info.inclusionOn`, starts a `Discovery` and sends the WiFi key for 60 s (SmartLink); `inclusion finished` delivers `{ [ip]: mac }` of the found plugs, which are then configured right away.
+
+### Conventions
+
+- Timers: none of the adapter's own; the `g-homa` library manages its sockets and timers. `onUnload` closes server, manager and discovery.
+- Async work started from event emitters is wrapped with `.catch(e => this.log.error(...))` — never leave a floating promise.
+- `main.ts` exports a factory when required (compact mode) and self-starts when run directly.
+
+## Release flow
+
+Changelog lives in `README.md` under the `### **WORK IN PROGRESS**` placeholder; `release-script` (config in `.releaseconfig.json`, plugins `iobroker`, `license`, `manual-review`) moves it into `io-package.json` `common.news`. CI (`.github/workflows/test-and-release.yml`) type-checks and lints (`ioBroker/testing-action-check`), then runs the adapter tests on Node 22/24/26 × Linux/Windows/macOS with `build: true`. Pushing a `v*` tag publishes to npm via trusted publishing.

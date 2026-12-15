@@ -12,5 +12,9 @@ Thumbs.db
 /etc
 /tmp
 
+# compiled TypeScript (npm package only, see common.nogit in io-package.json)
+/build
+*.tsbuildinfo
+
 #ignore .commitinfo created by ioBroker release script
 .commitinfo

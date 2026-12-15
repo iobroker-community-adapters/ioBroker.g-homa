@@ -1,0 +1,13 @@
+{
+    "Server port": "服务器端口",
+    "WiFi key": "WiFi 密钥",
+    "This is necessary to include new devices into the network": "将新设备加入网络时需要此项",
+    "Network Interface": "网络接口",
+    "If you have multiple network interfaces, you can select the correct one": "如果有多个网络接口，可以在此选择正确的接口",
+    "Manage devices": "管理设备",
+    "add device": "添加设备",
+    "Inclusion mode": "添加模式",
+    "please wait...": "请稍候...",
+    "inactive": "未激活",
+    "Please enter the WiFi key!": "请输入 WiFi 密钥！"
+}

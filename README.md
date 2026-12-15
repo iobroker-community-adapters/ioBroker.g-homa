@@ -1,11 +1,12 @@
 ![Logo](admin/g-homa.png)
 # ioBroker.g-homa
-![Number of Installations](http://iobroker.live/badges/g-homa-installed.svg) ![Number of Installations](http://iobroker.live/badges/g-homa-stable.svg) =================
 
-**Tests:** Linux/Mac: [![Build Status](https://travis-ci.org/AlCalzone/ioBroker.g-homa.svg?branch=master)](https://travis-ci.org/AlCalzone/ioBroker.g-homa) 
-Windows: [![AppVeyor](https://ci.appveyor.com/api/projects/status/github/AlCalzone/ioBroker.g-homa?branch=master&svg=true)](https://ci.appveyor.com/project/AlCalzone/ioBroker-g-homa/)
+[![NPM version](https://img.shields.io/npm/v/iobroker.g-homa.svg)](https://www.npmjs.com/package/iobroker.g-homa)
+[![Downloads](https://img.shields.io/npm/dm/iobroker.g-homa.svg)](https://www.npmjs.com/package/iobroker.g-homa)
+![Number of Installations](https://iobroker.live/badges/g-homa-installed.svg)
+![Current version in stable repository](https://iobroker.live/badges/g-homa-stable.svg)
 
-================
+**Tests:** ![Test and Release](https://github.com/iobroker-community-adapters/ioBroker.g-homa/workflows/Test%20and%20Release/badge.svg)
 
 ioBroker adapter for G-Homa Wifi plugs. Provides a local command server so the plugs don't phone home anymore.
 The inclusion of plugs has to be performed with the app for now, but will soon be supported over ioBroker on WiFi-enabled devices.
@@ -20,6 +21,8 @@ This adapter would not have been possible without the great work of @AlCalzone (
 -->
 
 ### **WORK IN PROGRESS**
+- (bluefox) The adapter was refactored to TypeScript and JsonConfig
+- (bluefox) The adapter can only be installed from npm now, not directly from GitHub
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now
 - (copilot) Adapter requires Node.js >= 22.19.0 now

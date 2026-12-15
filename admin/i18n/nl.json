@@ -1,0 +1,13 @@
+{
+    "Server port": "Serverpoort",
+    "WiFi key": "WiFi-sleutel",
+    "This is necessary to include new devices into the network": "Dit is nodig om nieuwe apparaten in het netwerk op te nemen",
+    "Network Interface": "Netwerkinterface",
+    "If you have multiple network interfaces, you can select the correct one": "Als u meerdere netwerkinterfaces heeft, kunt u de juiste selecteren",
+    "Manage devices": "Apparaten beheren",
+    "add device": "apparaat toevoegen",
+    "Inclusion mode": "Inclusiemodus",
+    "please wait...": "even geduld...",
+    "inactive": "inactief",
+    "Please enter the WiFi key!": "Voer de WiFi-sleutel in!"
+}

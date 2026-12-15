@@ -216,8 +216,11 @@
         "loglevel": "info",
         "tier": 2,
         "type": "iot-systems",
+        "connectionType": "local",
+        "dataSource": "push",
         "messagebox": true,
         "compact": true,
+        "nogit": true,
         "dependencies": [
             {
                 "js-controller": ">=7.2.5"
@@ -242,7 +245,7 @@
             "zh-cn": "G-Homa WiFi plugs"
         },
         "adminUI": {
-             "config": "html"
+            "config": "json"
         }
     },
     "native": {

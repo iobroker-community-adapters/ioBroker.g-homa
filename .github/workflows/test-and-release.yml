@@ -29,9 +29,10 @@ jobs:
       - uses: ioBroker/testing-action-check@v2
         with:
           node-version: '24.x'
-          type-checking: false
-          lint: false
+          type-checking: true
+          lint: true
 
+  # Runs adapter tests on all supported node versions and OSes
   adapter-tests:
     needs: [check-and-lint]
 
@@ -41,7 +42,7 @@ jobs:
     strategy:
       matrix:
         node-version: [22.x, 24.x, 26.x]
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
 
     steps:
       - uses: ioBroker/testing-action-adapter@v1
@@ -49,8 +50,8 @@ jobs:
           node-version: ${{ matrix.node-version }}
           os: ${{ matrix.os }}
           build: true
-          extra-tests: npm run test:js
-          
+
+  # Deploys the final package to NPM
   deploy:
     needs: [check-and-lint, adapter-tests]
 
@@ -59,6 +60,7 @@ jobs:
       contents: write
       id-token: write
 
+    # Trigger this step only when a commit on any branch is tagged with a version number
     if: |
       contains(github.event.head_commit.message, '[skip ci]') == false &&
       github.event_name == 'push' &&
@@ -71,9 +73,8 @@ jobs:
         with:
           node-version: '24.x'
           build: true
-          # npm-token: ${{ secrets.NPM_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
           # sentry-token: ${{ secrets.SENTRY_AUTH_TOKEN }}
-          # sentry-project: 'iobroker-g-home'
+          # sentry-project: 'iobroker-g-homa'
           # sentry-version-prefix: 'iobroker.g-homa'

@@ -4,7 +4,8 @@
   "description": "ioBroker adapter to control G-Homa WiFi plugs",
   "author": "AlCalzone <d.griesel@gmx.net>",
   "contributors": [
-    "iobroker-community-adapters <iobroker-community-adapters@gmx.de>"
+    "iobroker-community-adapters <iobroker-community-adapters@gmx.de>",
+    "bluefox <dogafox@gmail.com>"
   ],
   "homepage": "https://github.com/iobroker-community-adapters/ioBroker.g-homa",
   "license": "MIT",
@@ -18,10 +19,13 @@
     "type": "git",
     "url": "git+https://github.com/iobroker-community-adapters/ioBroker.g-homa.git"
   },
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "dependencies": {
     "@iobroker/adapter-core": "^3.4.3",
     "g-homa": "^1.2.1",
-    "minimist": "^1.2.5"
+    "minimist": "^1.2.8"
   },
   "devDependencies": {
     "@alcalzone/release-script": "^5.2.1",
@@ -30,62 +34,37 @@
     "@alcalzone/release-script-plugin-manual-review": "^5.2.0",
     "@iobroker/adapter-dev": "^2.0.0",
     "@iobroker/eslint-config": "^2.3.4",
-    "@iobroker/testing": "^6.3.5",
+    "@iobroker/testing": "^6.3.6",
     "@iobroker/types": "^8.0.0",
-    "@types/chai": "^4.2.11",
-    "@types/mocha": "^7.0.2",
-    "@types/node": "^13.13.5",
-    "axios": "^0.21.1",
-    "chai": "^4.2.0",
-    "gulp": "^4.0.2",
-    "mocha": "^7.1.2",
-    "nyc": "^15.0.1",
-    "rimraf": "^3.0.2",
-    "source-map-support": "^0.5.19",
-    "ts-node": "^8.10.1",
-    "tslint": "^6.1.2",
-    "typescript": "^6.0.3"
+    "@tsconfig/node22": "^22.0.8",
+    "@types/minimist": "^1.2.5",
+    "@types/node": "^22.20.8",
+    "typescript": "~6.0.3"
   },
   "main": "build/main.js",
+  "files": [
+    "build/",
+    "admin/",
+    "io-package.json",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "tsc",
-    "prebuild": "rimraf ./build",
-    "watch": "tsc --watch",
-    "lint:ts": "tslint",
-    "lint": "npm run lint:ts \"src/**/*.ts\"",
-    "test:ts": "mocha --require ts-node/register --require source-map-support/register src/**/*.test.ts --exit",
-    "test:unit": "mocha test/unit --exit",
-    "test:package": "mocha test/package --exit",
-    "test:integration": "mocha test/integration --exit",
-    "test": "npm run test:ts",
-    "coverage": "node node_modules/nyc/bin/nyc npm run test",
-    "release": "release-script"
+    "build": "tsc -p tsconfig.build.json",
+    "watch": "tsc -p tsconfig.build.json --watch",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint -c eslint.config.mjs",
+    "translate": "translate-adapter -b admin/i18n/en.json",
+    "test:package": "mocha test/packageFiles --exit",
+    "test:integration": "mocha test/integrationAdapter --exit",
+    "test": "npm run test:package",
+    "release": "release-script --noPush -y",
+    "release-patch": "release-script patch --yes",
+    "release-minor": "release-script minor --yes",
+    "release-major": "release-script major --yes",
+    "update-packages": "npx npm-check-updates --upgrade"
   },
   "bugs": {
     "url": "https://github.com/iobroker-community-adapters/ioBroker.g-homa/issues"
   },
-  "readmeFilename": "README.md",
-  "nyc": {
-    "include": [
-      "src/**/*.ts"
-    ],
-    "exclude": [
-      "src/**/*.test.ts*"
-    ],
-    "extension": [
-      ".ts"
-    ],
-    "require": [
-      "ts-node/register"
-    ],
-    "reporter": [
-      "text-summary",
-      "html"
-    ],
-    "sourceMap": true,
-    "instrument": true
-  },
-  "engines": {
-    "node": ">=22.19.0"
-  }
+  "readmeFilename": "README.md"
 }

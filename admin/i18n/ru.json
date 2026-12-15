@@ -1,0 +1,13 @@
+{
+    "Server port": "Порт сервера",
+    "WiFi key": "Ключ WiFi",
+    "This is necessary to include new devices into the network": "Это необходимо для включения новых устройств в сеть",
+    "Network Interface": "Сетевой интерфейс",
+    "If you have multiple network interfaces, you can select the correct one": "Если у вас несколько сетевых интерфейсов, вы можете выбрать правильный",
+    "Manage devices": "Управление устройствами",
+    "add device": "добавить устройство",
+    "Inclusion mode": "Режим добавления",
+    "please wait...": "пожалуйста, подождите...",
+    "inactive": "неактивен",
+    "Please enter the WiFi key!": "Пожалуйста, введите ключ WiFi!"
+}

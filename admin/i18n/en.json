@@ -1,0 +1,13 @@
+{
+    "Server port": "Server port",
+    "WiFi key": "WiFi key",
+    "This is necessary to include new devices into the network": "This is necessary to include new devices into the network",
+    "Network Interface": "Network Interface",
+    "If you have multiple network interfaces, you can select the correct one": "If you have multiple network interfaces, you can select the correct one",
+    "Manage devices": "Manage devices",
+    "add device": "add device",
+    "Inclusion mode": "Inclusion mode",
+    "please wait...": "please wait...",
+    "inactive": "inactive",
+    "Please enter the WiFi key!": "Please enter the WiFi key!"
+}

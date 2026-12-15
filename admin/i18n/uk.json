@@ -1,0 +1,13 @@
+{
+    "Server port": "Порт сервера",
+    "WiFi key": "Ключ WiFi",
+    "This is necessary to include new devices into the network": "Це потрібно для додавання нових пристроїв у мережу",
+    "Network Interface": "Мережевий інтерфейс",
+    "If you have multiple network interfaces, you can select the correct one": "Якщо у вас кілька мережевих інтерфейсів, ви можете вибрати правильний",
+    "Manage devices": "Керування пристроями",
+    "add device": "додати пристрій",
+    "Inclusion mode": "Режим додавання",
+    "please wait...": "будь ласка, зачекайте...",
+    "inactive": "неактивний",
+    "Please enter the WiFi key!": "Будь ласка, введіть ключ WiFi!"
+}

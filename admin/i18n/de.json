@@ -1,0 +1,13 @@
+{
+    "Server port": "Server-Port",
+    "WiFi key": "WLAN-Passwort",
+    "This is necessary to include new devices into the network": "Dies wird benötigt, um neue Geräte ins Netzwerk einzubinden",
+    "Network Interface": "Netzwerkschnittstelle",
+    "If you have multiple network interfaces, you can select the correct one": "Wenn mehrere Netzwerkschnittstellen vorhanden sind, hier die richtige auswählen",
+    "Manage devices": "Geräte verwalten",
+    "add device": "Gerät hinzufügen",
+    "Inclusion mode": "Anlernmodus",
+    "please wait...": "Bitte warten...",
+    "inactive": "inaktiv",
+    "Please enter the WiFi key!": "Bitte den WLAN-Schlüssel eingeben!"
+}
