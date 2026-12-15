@@ -60,6 +60,7 @@ Per plug, `<PLUGID>` is the plug id in upper case (6 hex digits):
 | --- | --- |
 | `<PLUGID>` | `device`, `native.id` is the lower-case id that `Server.switchPlug()` needs |
 | `<PLUGID>.info.alive/lastSeen/ip/port` | written on every `plug updated`; `alive` also on `plug alive`/`plug dead`, but only if the state already has a value |
+| `<PLUGID>.info.unreach` | always `!alive`, role `indicator.maintenance.unreach` for the type detector (`alive` has the deprecated `indicator.reachable` and stays for compatibility); `readPlugs()` creates it for plugs known from older versions |
 | `<PLUGID>.lastSwitchSource` | `remote`/`local`/`unknown` |
 | `<PLUGID>.state` | the switch; a non-ack write calls `server.switchPlug()` |
 | `<PLUGID>.voltage/current/power/powerFactor` | only created when the plug reports that measurement |

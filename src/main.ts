@@ -19,6 +19,24 @@ const ALIVE_TIMEOUT = 60_000;
 /** js-controller and admin put this in front of every value they encrypt, as long as the system secret allows AES */
 const AES_PREFIX = '$/aes-192-cbc:';
 
+/**
+ * `info.unreach` is the inverse of `info.alive`: the type detector only knows the role `indicator.maintenance.unreach`.
+ * A function, because `setObject()` adds properties to the object it gets.
+ */
+function getUnreachObject(): ioBroker.SettableObject {
+    return {
+        type: 'state',
+        common: {
+            name: { en: 'Device is not reachable', de: 'Gerät ist nicht erreichbar' },
+            type: 'boolean',
+            role: 'indicator.maintenance.unreach',
+            read: true,
+            write: false,
+        },
+        native: {},
+    };
+}
+
 function escapeHtml(text: string): string {
     return text
         .replace(/&/g, '&amp;')
@@ -187,9 +205,11 @@ class GHomaAdapter extends utils.Adapter {
         // only update the state if the plug was already exported to ioBroker
         const iobID = `${id.toUpperCase()}.info.alive`;
         this.getStateAsync(iobID)
-            .then(state => {
+            .then(async state => {
                 if (state && state.val != null) {
-                    return this.setStateAsync(iobID, alive, true);
+                    await this.setStateAsync(iobID, alive, true);
+                    // readPlugs() or extendPlug() has created it
+                    await this.setStateAsync(`${id.toUpperCase()}.info.unreach`, !alive, true);
                 }
             })
             .catch(e => this.log.error(`Cannot update ${iobID}: ${(e as Error).message}`));
@@ -418,6 +438,9 @@ class GHomaAdapter extends utils.Adapter {
                 // Erreichbarkeit prüfen
                 plug.online = Date.now() - plug.lastSeen <= ALIVE_TIMEOUT;
                 await this.setStateChangedAsync(`${id}.info.alive`, plug.online, true);
+                // plugs known from versions before info.unreach existed get it here
+                await this.extendOrCreateObject(`${id}.info.unreach`, getUnreachObject());
+                await this.setStateChangedAsync(`${id}.info.unreach`, !plug.online, true);
                 this.log.info(`found plug with id ${plugId} (${plug.online ? 'online' : 'offline'})`);
             }
         } catch {
@@ -462,6 +485,7 @@ class GHomaAdapter extends utils.Adapter {
                 },
                 native: {},
             }),
+            this.extendOrCreateObject(`${prefix}.info.unreach`, getUnreachObject()),
             this.extendOrCreateObject(`${prefix}.info.lastSeen`, {
                 type: 'state',
                 common: {
@@ -600,6 +624,7 @@ class GHomaAdapter extends utils.Adapter {
         // Jetzt die Werte speichern
         const states: Promise<unknown>[] = [
             this.setStateAsync(`${prefix}.info.alive`, plug.online, true),
+            this.setStateAsync(`${prefix}.info.unreach`, !plug.online, true),
             this.setStateAsync(`${prefix}.info.lastSeen`, plug.lastSeen, true),
             this.setStateAsync(`${prefix}.info.ip`, plug.ip, true),
             this.setStateAsync(`${prefix}.info.port`, plug.port, true),

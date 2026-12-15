@@ -90,6 +90,38 @@ tests.integration(path.join(__dirname, '..'), {
             });
         });
 
+        suite('A plug known from a version without info.unreach', getHarness => {
+            it('Should get info.unreach as the inverse of info.alive', async function () {
+                this.timeout(30_000);
+                const harness = getHarness();
+                // the objects 0.5.3 created for a plug (the rest is not needed by readPlugs())
+                await harness.objects.setObjectAsync('g-homa.0.ABCDEF', {
+                    type: 'device',
+                    common: { name: 'G-Homa WiFi plug ABCDEF' },
+                    native: { id: 'abcdef', shortmac: 'abcdef', mac: 'ACCF23ABCDEF', type: 'normal', firmware: '' },
+                });
+                await harness.objects.setObjectAsync('g-homa.0.ABCDEF.info.alive', {
+                    type: 'state',
+                    common: { name: 'alive', type: 'boolean', role: 'indicator.reachable', read: true, write: false },
+                    native: {},
+                });
+
+                await harness.startAdapterAndWait();
+                // never seen: offline, so unreachable
+                let state = null;
+                for (let i = 0; i < 50 && !state; i++) {
+                    await new Promise(resolve => setTimeout(resolve, 200));
+                    state = await harness.states.getStateAsync('g-homa.0.ABCDEF.info.unreach');
+                }
+                assert.ok(state, 'info.unreach was not written');
+                assert.strictEqual(state.val, true);
+                assert.strictEqual(state.ack, true);
+                assert.strictEqual((await harness.states.getStateAsync('g-homa.0.ABCDEF.info.alive')).val, false);
+                const obj = await harness.objects.getObjectAsync('g-homa.0.ABCDEF.info.unreach');
+                assert.strictEqual(obj.common.role, 'indicator.maintenance.unreach');
+            });
+        });
+
         suite('sendTo() getDevices', getHarness => {
             it('Should render the (empty) device table', function () {
                 this.timeout(30_000);
