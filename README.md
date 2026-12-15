@@ -28,8 +28,7 @@ This adapter would not have been possible without the great work of @AlCalzone (
 	Placeholder for next versions (this needs to be indented):
 	### __WORK IN PROGRESS__
 -->
-
-### **WORK IN PROGRESS**
+### 1.0.0 (2026-12-15)
 - (bluefox) The adapter was refactored to TypeScript and JsonConfig
 - (bluefox) The adapter can only be installed from npm now, not directly from GitHub
 - (bluefox) Plugs found by the inclusion are configured immediately, not only after the next adapter restart
@@ -58,15 +57,6 @@ This adapter would not have been possible without the great work of @AlCalzone (
 
 ### 0.5.0 (2019-08-09)
 * (AlCalzone) Improve detection of G-Homa devices
-
-### 0.4.0 (2018-07-31)
-* (AlCalzone) Avoid overwriting the name of existing objects
-
-### 0.3.2 (2018-06-28)
-* (AlCalzone) Check the existence of energy measurements instead of the plug type to determine if objects should be created.
-
-### 0.3.1 (2018-06-19)
-* (AlCalzone) Reduce rewriting of state objects. This limits log spam when a history adapter is active on this adapter's states.
 
 Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 

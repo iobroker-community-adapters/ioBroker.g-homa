@@ -1,213 +1,213 @@
 {
-    "common": {
-        "name": "g-homa",
-        "version": "0.5.3",
-        "news": {
-            "0.5.3": {
-                "en": "* (AlCalzone) Added more translations",
-                "de": "* (AlCalzone) Weitere Übersetzungen hinzugefügt",
-                "ru": "* (AlCalzone) Добавлено больше переводов",
-                "pt": "* (AlCalzone) Adicionado mais traduções",
-                "nl": "* (AlCalzone) Meer vertalingen toegevoegd",
-                "fr": "* (AlCalzone) Ajout de traductions supplémentaires",
-                "it": "* (AlCalzone) Aggiunte altre traduzioni",
-                "es": "* (AlCalzone) Se agregaron más traducciones",
-                "pl": "* (AlCalzone) Dodano więcej tłumaczeń",
-                "uk": "* (AlCalzone) Додано більше перекладів",
-                "zh-cn": "*（AlCalzone）添加了更多翻译"
-            },
-            "0.5.2": {
-                "en": "* (AlCalzone) Don't log `plug added` for known plugs",
-                "de": "* (AlCalzone) Protokollieren Sie nicht \"Stecker hinzugefügt\" für bekannte Stecker",
-                "ru": "* (AlCalzone) Не регистрировать `plug добавил` для известных плагинов",
-                "pt": "* (AlCalzone) Não registre `plug added` para plugs conhecidos",
-                "nl": "* (AlCalzone) Log geen 'plug added' bij voor bekende pluggen",
-                "fr": "* (AlCalzone) Ne connectez pas la fiche ajoutée pour les fiches connues",
-                "it": "* (AlCalzone) Non registra `plug plugin` per le spine conosciute",
-                "es": "* (AlCalzone) No registre el 'enchufe agregado' para enchufes conocidos",
-                "pl": "* (AlCalzone) Nie loguj „wtyczki dodanej” dla znanych wtyczek",
-                "uk": "* (AlCalzone) Не записувати в журнал `plug added` для відомих розеток",
-                "zh-cn": "*（AlCalzone）不要为已知插件记录“已添加插件”"
-            },
-            "0.5.1": {
-                "en": "Defined missing `info.connection` object.",
-                "de": "Fehlendes `info.connection`-Objekt definiert.",
-                "ru": "Определен отсутствующий объект `info.connection`.",
-                "pt": "Definido o objeto `info.connection` ausente.",
-                "nl": "Defined ontbrekend `info.connection` object.",
-                "fr": "Objet `info.connection` manquant défini.",
-                "it": "Definito oggetto `info.connection` mancante.",
-                "es": "Definido falta el objeto `info.connection`.",
-                "pl": "Zdefiniowano brakujący obiekt `info.connection`.",
-                "uk": "Визначено відсутній об'єкт `info.connection`.",
-                "zh-cn": "定义了缺少的“ info.connection”对象。"
-            },
-            "0.5.0": {
-                "en": "Improve detection of G-Homa devices",
-                "de": "Verbesserte Erkennung von G-Homa-Geräten",
-                "ru": "Улучшить обнаружение устройств G-Homa",
-                "pt": "Melhore a detecção de dispositivos G-Homa",
-                "nl": "Verbetering van de detectie van G-Homa-apparaten",
-                "fr": "Améliorer la détection des appareils G-Homa",
-                "it": "Migliora il rilevamento dei dispositivi G-Homa",
-                "es": "Mejora la detección de dispositivos G-Homa",
-                "pl": "Popraw wykrywanie urządzeń G-Homa",
-                "uk": "Покращено виявлення пристроїв G-Homa",
-                "zh-cn": "改进G-Homa设备的检测"
-            },
-            "0.4.0": {
-                "en": "Avoid overwriting the name of existing objects.",
-                "de": "Überschreiben des Namens existierender Objekte wird vermieden.",
-                "ru": "Избегайте перезаписи имен существующих объектов.",
-                "pt": "Evite sobrescrever o nome dos objetos existentes.",
-                "nl": "Vermijd het overschrijven van de naam van bestaande objecten.",
-                "fr": "Évitez d'écraser le nom des objets existants.",
-                "it": "Evita di sovrascrivere il nome di oggetti esistenti.",
-                "es": "Evite sobrescribir el nombre de los objetos existentes.",
-                "pl": "Unikaj nadpisywania nazw istniejących obiektów.",
-                "uk": "Уникнення перезапису назв наявних об'єктів.",
-                "zh-cn": "避免覆盖现有对象的名称。"
-            },
-            "0.3.2": {
-                "en": "Less strict check for the creation of energy measurement states.",
-                "de": "Überprüfung für die Erstellung von Energiemessungs-States ist weniger strikt.",
-                "ru": "Менее строгая проверка для создания состояний измерения энергии.",
-                "pt": "Verificação menos rigorosa para a criação de estados de medição de energia.",
-                "nl": "Minder strikte controle voor het creëren van energiemeetstatussen.",
-                "fr": "Contrôle moins strict de la création d'états de mesure d'énergie.",
-                "it": "Controllo meno rigoroso per la creazione di stati di misurazione dell'energia.",
-                "es": "Control menos estricto para la creación de estados de medición de energía.",
-                "pl": "Mniej rygorystyczna kontrola tworzenia stanów pomiaru energii.",
-                "uk": "Менш сувора перевірка під час створення станів вимірювання енергії.",
-                "zh-cn": "不太严格地检查是否创建了能量测量状态。"
-            },
-            "0.3.1": {
-                "en": "Remove log spam in combination with a history adapter",
-                "de": "Log-Spam in Kombination mit History-Adapter behoben",
-                "ru": "Удаление спама в журнале в сочетании с адаптером истории",
-                "pt": "Remova o spam de log em combinação com um adaptador de histórico",
-                "nl": "Logboekspam verwijderen in combinatie met een geschiedenisadapter",
-                "fr": "Supprimer le spam de journal en combinaison avec un adaptateur d'historique",
-                "it": "Rimuovere lo spam del registro in combinazione con un adattatore cronologico",
-                "es": "Eliminar el registro de spam en combinación con un adaptador de historial",
-                "pl": "Usuń spam z dziennika w połączeniu z adapterem historii",
-                "uk": "Усунено спам у журналі в поєднанні з адаптером історії",
-                "zh-cn": "结合历史记录适配器删除日志垃圾邮件"
-            }
-        },
-        "desc": {
-            "en": "Control G-Homa WiFi plugs",
-            "de": "Steuerung von G-Homa WLAN-Steckdosen",
-            "ru": "Управление WiFi-розетками G-Homa",
-            "pt": "Controle os plugues WiFi G-Homa",
-            "nl": "Bedien G-Homa WiFi-stekkers",
-            "fr": "Contrôler les prises WiFi G-Homa",
-            "it": "Controlla le prese WiFi G-Homa",
-            "es": "Controla los enchufes WiFi G-Homa",
-            "pl": "Kontroluj wtyczki G-Homa WiFi",
-            "uk": "Керування Wi-Fi розетками G-Homa",
-            "zh-cn": "控制G-Homa WiFi插头"
-        },
-        "authors": [
-            "AlCalzone <d.griesel@gmx.net>",
-            "iobroker-community-adapters <iobroker-community-adapters@gmx.de>"
-        ],
-        "platform": "Javascript/Node.js",
-        "licenseInformation": {
-            "type": "free",
-            "license": "MIT"
-        },
-        "mode": "daemon",
-        "icon": "g-homa.png",
-        "enabled": true,
-        "extIcon": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.g-homa/master/admin/g-homa.png",
-        "keywords": [
-            "g-homa"
-        ],
-        "readme": "https://github.com/iobroker-community-adapters/ioBroker.g-homa/blob/master/README.md",
-        "loglevel": "info",
-        "tier": 2,
-        "type": "iot-systems",
-        "connectionType": "local",
-        "dataSource": "push",
-        "messagebox": true,
-        "compact": true,
-        "nogit": true,
-        "dependencies": [
-            {
-                "js-controller": ">=7.2.5"
-            }
-        ],
-        "globalDependencies": [
-            {
-                "admin": ">=8.3.5"
-            }
-        ],
-        "titleLang": {
-            "en": "G-Homa WiFi plugs",
-            "de": "G-Homa WiFi plugs",
-            "ru": "G-Homa WiFi plugs",
-            "pt": "G-Homa WiFi plugs",
-            "nl": "G-Homa WiFi plugs",
-            "fr": "G-Homa WiFi plugs",
-            "it": "G-Homa WiFi plugs",
-            "es": "G-Homa WiFi plugs",
-            "pl": "G-Homa WiFi plugs",
-            "uk": "G-Homa WiFi plugs",
-            "zh-cn": "G-Homa WiFi plugs"
-        },
-        "adminUI": {
-            "config": "json"
-        }
+  "common": {
+    "name": "g-homa",
+    "version": "1.0.0",
+    "news": {
+      "1.0.0": {
+        "en": "The adapter was refactored to TypeScript and JsonConfig\nThe adapter can only be installed from npm now, not directly from GitHub\nPlugs found by the inclusion are configured immediately, not only after the next adapter restart\nA second inclusion is refused while one is still running\nThe selected network interface is saved by the configuration dialog\nThe adapter no longer redirects the console output and no longer exits the whole process on errors (compact mode)\nThe command server is not started any more if the adapter was stopped during its start\nThe WiFi key is stored encrypted now. A key stored in plain text is encrypted when the adapter starts for the first time after the update, so start it once before you open its configuration\nNew state `info.unreach` per plug with the role `indicator.maintenance.unreach`, the inverse of `info.alive` (#88)\nNew option \"Server IP for the plugs\" for installations where the plugs cannot reach the IP of the network interface, e.g. Docker (#24)\nNew option \"Configure only these plugs\": IP or MAC addresses of the plugs the adapter points to itself on start; empty means all plugs as before (#26)\n`setup.js`: `--ignore`/`--restore` work, numeric WiFi keys keep leading zeros, `--interface` is optional again\nAdapter requires js-controller >= 7.2.5 now\nAdapter requires admin >= 8.3.5 now\nAdapter requires Node.js >= 22.19.0 now\nAdapter has been migrated to iobroker-community-adapters organisation",
+        "de": "Der Adapter wurde auf TypeScript und JSONConfig umgestellt\nDer Adapter kann jetzt nur von npm installiert werden, nicht von GitHub\nDie Stecker werden sofort konfiguriert, nicht erst nach dem nächsten Adapter-Neustart\nEine zweite Aufnahme wird abgelehnt, solange sie läuft\nDie gewählte Netzwerkschnittstelle wird im Konfigurationsdialog gespeichert\nDer Adapter leitet die Konsolenausgabe nicht mehr um und beendet den Vorgang nicht mehr (Kompaktmodus)\nDer Command Server startet nicht mehr, wenn der Adapter beim Start gestoppt wurde\nDer WiFi-Key ist jetzt verschlüsselt. Ein Klartext-Schlüssel wird verschlüsselt, wenn der Adapter nach dem Update startet, also starten Sie ihn ein Mal\nNeuer Status `info.unreach` pro Plug mit der Rolle `indicator.maintenance.unreach`, das Gegenteil von `info.alive` (#88)\nNeue Option „Server-IP der Stecker“ für Anlagen, bei denen die Stecker die IP der Netzwerkschnittstelle nicht erreichen, z. B. Docker (#24)\nNeue Option „Nur diese Stecker konfigurieren“: IP- oder MAC-Adressen der Stecker, auf die der Adapter zeigt; leer heißt alle Stecker wie zuvor (#26)\n`setup.js`: `--ignore`/`--restore` work, WiFi-Tasten führen Nullen, `--interface` ist wieder optional\nAdapter benötigt jetzt JS-Controller >= 7.2.5\nAdapter benötigt jetzt Admin >= 8.3.5\nAdapter benötigt jetzt Node.js >= 22.19.0\nDer Adapter wurde zur Organisation Iobroker-Community-Adapters migriert",
+        "ru": "Адаптер был переработан на TypeScript и JSONConfig\nТеперь адаптер можно установить только из npm, а не напрямую из GitHub\nЗаглушки, найденные во включении, настраиваются сразу, а не только после следующей перезагрузки адаптера\nПовторное включение отклонено, пока оно еще находится в стадии рассмотрения.\nВыбранный сетевой интерфейс сохраняется в диалоговом окне конфигурации\nАдаптер больше не перенаправляет вывод консоли и больше не завершает весь процесс в случае ошибок (компактный режим)\nКомандный сервер больше не запускается, если адаптер был остановлен во время его запуска\nКлюч WiFi теперь хранится в зашифрованном виде. Ключ, сохраненный в виде обычного текста, шифруется при первом запуске адаптера после обновления, поэтому запустите его один раз, прежде чем открывать конфигурацию\nНовое состояние `info.unreach` для каждого плагина с ролью `indicator.maintenance.unreach`, противоположной `info.alive` (#88)\nНовая опция «IP-адрес сервера для разъемов» для установок, в которых разъемы не могут получить доступ к IP-адресу сетевого интерфейса, например Docker (#24)\nНовая опция «Настроить только эти разъемы»: IP- или MAC-адреса разъемов, на которые указывает сам адаптер при запуске; пусто означает, что все разъемы остаются прежними (#26)\n`setup.js`: `--ignore`/`--restore` работает, числовые клавиши WiFi сохраняют начальные нули, `--interface` снова опционально\nТеперь для адаптера требуется js-контроллер >= 7.2.5\nДля адаптера теперь требуется администратор >= 8.3.5\nТеперь для адаптера требуется Node.js >= 22.19.0\nАдаптер перенесен в организацию iobroker-community-adapters",
+        "pt": "O adaptador foi adaptado para TypeScript e JSONConfig\nO adaptador só pode ser instalado no npm agora, não no GitHub\nOs plugues encontrados na inclusão são configurados logo após o próximo reinício do adaptador\nUma segunda inclusão é recusada enquanto a outra\nA interface de rede selecionada é salva no diálogo de configuração\nO adaptador não redireciona mais a saída do console e não sai de todo o processo em caso de erro (modo compacto)\nO servidor de comando não é mais iniciado se o adaptador foi parado\nA chave WiFi está criptografada agora. Uma chave armazenada em texto sem formatação é criptografada quando o adaptador inicia pela primeira vez após a atualização.\nNovo estado `info.unreach` por plug com a função `indicator.maintenance.unreach`, o inverso de `info.alive` (#88)\nNova opção “IP do servidor para os plugues” para instalações onde os plugues não acessam o IP da interface de rede, ex. Docker (#24)\nNova opção “Configurar somente esses plugues”: endereços IP ou MAC dos plugues para os quais o adaptador inicia; vazio é como antes (#26)\n`setup.js`: `--ignore`/`--restore` funciona, as teclas WiFi continuam com zero, `--interface `\nAgora o adaptador exige js-controller >= 7.2.5\nAgora o adaptador exige admin >= 8.3.5\nO adaptador exige Node.js >= 22.19.0\nO adaptador foi migrado para iobroker-community-adapters organization",
+        "nl": "De adapter is omgevormd naar TypeScript en JSONConfig\nDe adapter kan nu alleen vanaf npm worden geïnstalleerd, niet rechtstreeks vanaf GitHub\nStekkers die bij de opname worden gevonden, worden onmiddellijk geconfigureerd, niet alleen na de volgende herstart van de adapter\nEen tweede opname wordt geweigerd zolang de ene nog loopt\nDe geselecteerde netwerkinterface wordt opgeslagen in de configuratiedialoog\nDe adapter stuurt de uitvoer van de console niet langer om en sluit niet langer het hele proces af bij fouten (compacte modus)\nDe commandoserver wordt niet meer gestart als de adapter werd gestopt tijdens de start.\nDe WiFi-sleutel wordt nu versleuteld opgeslagen. Een sleutel die in gewone tekst is opgeslagen, wordt versleuteld wanneer de adapter voor het eerst wordt gestart na de update, dus start hem één keer voordat u de configuratie opent\nNieuwe status `info.unreach` per stekker met de rol `indicator.maintenance.unreach`, het omgekeerde van `info.alive` (#88)\nNieuwe optie „Server-IP voor de stekkers” voor installaties waarbij de stekkers het IP-adres van de netwerkinterface niet kunnen bereiken, bijvoorbeeld Docker (#24)\nNieuwe optie „Configureer alleen deze stekkers”: IP- of MAC-adressen van de stekkers die de adapter naar zichzelf wijst bij het starten; leeg betekent alle stekkers zoals voorheen (#26)\n`setup.js: `--ignore`/`--restore` werkt, numerieke WiFi-toetsen blijven nullen voorzetten, `--interface` is weer optioneel\nVoor de adapter is nu een js-controller >= 7.2.5 vereist\nAdapter vereist nu admin >= 8.3.5\nVoor de adapter is nu Node.js >= 22.19.0 nodig\nDe adapter is gemigreerd naar de organisatie iobroker-community-adapters",
+        "fr": "L'adaptateur a été modifié en TypeScript et JSONConfig\nL'adaptateur ne peut être installé que depuis npm, pas directement depuis GitHub\nLes prises incluses sont configurées immédiatement, pas seulement au prochain redémarrage\nUne deuxième inscription est refusée alors qu'elle est en cours\nL'interface réseau sélectionnée est enregistrée par la boîte de dialogue\nL'adaptateur ne redirige plus la sortie de la console et ne met plus fin au processus en cas d'erreur (mode compact)\nLe serveur de commande ne démarre plus si l'adaptateur a été arrêté au démarrage\nLa clé WiFi est cryptée à présent. Une clé stockée en texte brut est cryptée au premier démarrage de l'adaptateur après la mise à jour, donc démarrez-la une fois avant de configurer\nNouvel état « info.unreach » par plug avec le rôle « indicator.maintenance.unreach », l'inverse de « info.alive » (#88)\nNouvelle option « IP du serveur pour les prises » pour les installations qui n'atteignent pas l'IP de l'interface réseau, par exemple Docker (#24)\nNouvelle option « Ne configurer que ces prises » : adresses IP ou MAC des prises que l'adaptateur pointe au démarrage ; vide signifie toutes les prises (#26)\n`setup.js` : `--ignore`/`--restore` fonctionne, les touches WiFi numériques restent précédées de zéros, `--interface` est à nouveau optionnel\nAdapter nécessite JS-Controller >= 7.2.5\nAdapter nécessite admin >= 8.3.5\nAdapter nécessite Node.js >= 22.19.0\nL'adaptateur a été migré vers l'organisation Iobroker-Community-Adapters",
+        "it": "L'adattatore è stato convertito in TypeScript e JSONConfig\nL'adattatore può essere installato solo da npm ora, non da GitHub\nI plug inclusi sono configurati subito, non solo dopo il successivo riavvio dell'adattatore\nUna seconda inclusione è rifiutata mentre è attiva\nL'interfaccia di rete selezionata viene salvata\nL'adattatore non reindirizza più l'uscita della console e non chiude più in caso di errore\nIl server di comando non si avvia più se l'adattatore è stato fermato all'avvio\nLa chiave WiFi è ora criptata. Una chiave memorizzata in testo normale è crittografata al primo avvio dopo l'aggiornamento, quindi avvii prima di aprirne la configurazione\nNuovo stato «info.unreach» per plug con il ruolo «indicator.maintenance», l'inverso di «info.alive» (#88)\nNuova opzione «IP server per i plug» per le installazioni in cui i plug non raggiungono l'IP di rete, ad esempio Docker (#24)\nNuova opzione «Configura solo questi plug»: indirizzi IP o MAC dei plug a cui punta l'adattatore all'avvio; vuoto indica tutti i plug (#26)\n`setup.js`: `--ignore`/`--restore` work, i tasti WiFi sono zeri iniziali, `--interface` è di nuovo opzionale\nAdapter richiede js-controller >= 7.2.5 ora\nAdapter richiede admin >= 8.3.5 ora\nAdapter richiede Node.js >= 22.19.0 ora\nAdapter è stato migrato a iobroker-community-adapters",
+        "es": "El adaptador se refactorizó a TypeScript y JsonConfig\nEl adaptador ahora solo se puede instalar desde npm, no directamente desde GitHub\nLos enchufes que encuentra la inclusión se configuran inmediatamente, no solo al reiniciar el adaptador\nSe rechaza una segunda inclusión mientras la otra sigue en vigor\nLa interfaz de red seleccionada se guarda en el cuadro de configuración\nEl adaptador ya no redirige la salida de la consola ni sale de todo el proceso por errores (modo compacto)\nEl servidor de comandos ya no se inicia si el adaptador se detuvo durante su inicio\nLa clave WiFi ya está cifrada. Una clave guardada en texto plano se cifra cuando el adaptador se inicia por primera vez tras la actualización, así que inícielo una vez antes de abrir su configuración\nNuevo estado `info.unreach` por enchufe con el rol `indicator.maintenance.unreach`, a la inversa de `info.alive (#88)\nNueva opción «IP del servidor para los enchufes» para instalaciones en las que no pueden llegar a la IP de la interfaz de red, por ejemplo, Docker (#24)\nNueva opción «Configurar solo estos enchufes»: direcciones IP o MAC de los enchufes a los que apunta el adaptador al inicio; vacío significa todos los enchufes como antes (#26)\n`setup.js`: `--ignore`/`--restore` funciona, las teclas WiFi numéricas dejan ceros a la izquierda, `--interface vuelve a ser opcional\nEl adaptador ahora requiere js-controller >= 7.2.5\nEl adaptador necesita admin >= 8.3.5 ahora\nEl adaptador ahora necesita Node.js >= 22.19.0\nEl adaptador se ha migrado a la organización iobroker-community adapter",
+        "pl": "Adapter został zmieniony na TypeScript i JSONConfig\nAdapter można teraz zainstalować tylko z npm, a nie bezpośrednio z GitHub\nWtyczki znalezione przez włączenie są konfigurowane natychmiast, nie tylko po następnym ponownym uruchomieniu adaptera\nDrugie włączenie jest odrzucane, gdy jedno jest nadal uruchomione\nWybrany interfejs sieciowy jest zapisywany przez okno dialogowe konfiguracji\nAdapter nie przekierowuje już wyjścia konsoli i nie kończy już całego procesu w przypadku błędów (tryb kompaktowy)\nSerwer poleceń nie jest już uruchamiany, jeśli adapter został zatrzymany podczas uruchamiania\nKlucz WiFi jest teraz przechowywany zaszyfrowany. Klucz przechowywany w zwykłym tekście jest szyfrowany, gdy adapter uruchamia się po raz pierwszy po aktualizacji, więc uruchom go raz przed otwarciem konfiguracji\nNowy stan `info.unreach` na wtyczkę z rolą `indicator.mantenance.unreach`, odwrotnie od `info.alive` (#88)\nNowa opcja „IP serwera dla wtyczek” dla instalacji, w których wtyczki nie mogą dotrzeć do adresu IP interfejsu sieciowego, np. Docker (#24)\nNowa opcja „Skonfiguruj tylko te wtyczki”: adresy IP lub MAC wtyczek, które adapter wskazuje na siebie podczas startu; puste oznacza wszystkie wtyczki jak poprzednio (#26)\n`setup.js`: `--ignore`/`--restore` działa, numeryczne klawisze WiFi zachowują wiodące zera, `--interfejs` jest ponownie opcjonalny\nAdapter wymaga kontrolera js->= 7.2.5 teraz\nAdapter wymaga administratora >= 8.3.5 teraz\nAdapter wymaga teraz Node.js >= 22.19.0\nAdapter został przeniesiony do organizacji iobroker-community-adapters",
+        "uk": "Адаптер був перероблений на TypeScript та JSONConfig\nАдаптер можна встановити лише з npm зараз, а не безпосередньо з GitHub\nВилки, знайдені включенням, налаштовуються відразу, не тільки після чергового перезавантаження адаптера\nДруге включення відмовляється, поки одне ще працює\nВибраний мережевий інтерфейс зберігається діалоговим вікном налаштування\nАдаптер більше не перенаправляє вихід консолі і більше не виходить з усього процесу при помилках (компактний режим)\nКомандний сервер більше не запускається, якщо адаптер був зупинений під час його запуску\nКлюч WiFi зберігається зашифрованим зараз. Ключ, що зберігається у звичайному тексті, шифрується, коли адаптер запускається вперше після оновлення, тому запустіть його один раз, перш ніж відкрити його конфігурацію\nНовий стан `info.unreach` для кожного плаґа з роллю `indicator.maintenance ance.unreach`, зворотне значення `info.alive` (#88)\nНова опція «IP сервера для штекерів» для інсталяцій, де штекери не можуть досягти IP мережевого інтерфейсу, наприклад Docker (#24)\nНова опція «Налаштувати тільки ці штекери»: IP або MAC-адреси штекерів, на які адаптер вказує на себе при запуску; порожній означає всі штекери, як і раніше (#26)\n`setup.js`: `--ignore`/`--restore` працює, числові клавіші WiFi зберігають початкові нулі, `--interface` знову необов'язковий\nАдаптер вимагає js-контролера >= 7.2.5 зараз\nАдаптер вимагає адміністратора >= 8.3.5 зараз\nАдаптер вимагає Node.js >= 22.19.0 зараз\nАдаптер перенесено до організації адаптерів спільноти iobroker",
+        "zh-cn": "适配器已重构为 TypeScript 和 JsonConfig\n现在只能从 npm 安装适配器，不能直接从 GitHub 安装\n内含物找到的插头会立即进行配置，而不仅仅是在下次适配器重新启动之后\n当一个仍在运行时，第二次加入会被拒绝\n选定的网络接口由配置对话框保存\n适配器不再重定向控制台输出，也不再在出错时退出整个进程（紧凑模式）\n如果适配器在启动期间停止，则命令服务器将不再启动\nWiFi 密钥现已加密存储。当适配器在更新后首次启动时，以纯文本形式存储的密钥会被加密，因此在打开其配置之前先启动一次密钥\n每个插件的新状态 “info.unreach”，角色为 “indicator.mainnance.unreach”，与 info.alive 相反 (#88)\n新选项 “插头的服务器 IP” 适用于插头无法到达网络接口 IP 的安装，例如 Docker (#24)\n新选项 “仅配置这些插头”：启动时适配器指向自己的插头的 IP 或 MAC 地址；空表示所有插头都和以前一样 (#26)\n`setup.js`: `--ignore`/`--restore` 起作用，数字 WiFi 按键保持前导零，`--interface` 又是可选的\n适配器现在需要 js-controller >= 7.2.5\n适配器现在需要管理员 >= 8.3.5\n适配器现在需要 Node.js >= 22.19.0\n适配器已迁移到 iobroker 社区适配器组织"
+      },
+      "0.5.3": {
+        "en": "* (AlCalzone) Added more translations",
+        "de": "* (AlCalzone) Weitere Übersetzungen hinzugefügt",
+        "ru": "* (AlCalzone) Добавлено больше переводов",
+        "pt": "* (AlCalzone) Adicionado mais traduções",
+        "nl": "* (AlCalzone) Meer vertalingen toegevoegd",
+        "fr": "* (AlCalzone) Ajout de traductions supplémentaires",
+        "it": "* (AlCalzone) Aggiunte altre traduzioni",
+        "es": "* (AlCalzone) Se agregaron más traducciones",
+        "pl": "* (AlCalzone) Dodano więcej tłumaczeń",
+        "uk": "* (AlCalzone) Додано більше перекладів",
+        "zh-cn": "*（AlCalzone）添加了更多翻译"
+      },
+      "0.5.2": {
+        "en": "* (AlCalzone) Don't log `plug added` for known plugs",
+        "de": "* (AlCalzone) Protokollieren Sie nicht \"Stecker hinzugefügt\" für bekannte Stecker",
+        "ru": "* (AlCalzone) Не регистрировать `plug добавил` для известных плагинов",
+        "pt": "* (AlCalzone) Não registre `plug added` para plugs conhecidos",
+        "nl": "* (AlCalzone) Log geen 'plug added' bij voor bekende pluggen",
+        "fr": "* (AlCalzone) Ne connectez pas la fiche ajoutée pour les fiches connues",
+        "it": "* (AlCalzone) Non registra `plug plugin` per le spine conosciute",
+        "es": "* (AlCalzone) No registre el 'enchufe agregado' para enchufes conocidos",
+        "pl": "* (AlCalzone) Nie loguj „wtyczki dodanej” dla znanych wtyczek",
+        "uk": "* (AlCalzone) Не записувати в журнал `plug added` для відомих розеток",
+        "zh-cn": "*（AlCalzone）不要为已知插件记录“已添加插件”"
+      },
+      "0.5.1": {
+        "en": "Defined missing `info.connection` object.",
+        "de": "Fehlendes `info.connection`-Objekt definiert.",
+        "ru": "Определен отсутствующий объект `info.connection`.",
+        "pt": "Definido o objeto `info.connection` ausente.",
+        "nl": "Defined ontbrekend `info.connection` object.",
+        "fr": "Objet `info.connection` manquant défini.",
+        "it": "Definito oggetto `info.connection` mancante.",
+        "es": "Definido falta el objeto `info.connection`.",
+        "pl": "Zdefiniowano brakujący obiekt `info.connection`.",
+        "uk": "Визначено відсутній об'єкт `info.connection`.",
+        "zh-cn": "定义了缺少的“ info.connection”对象。"
+      },
+      "0.5.0": {
+        "en": "Improve detection of G-Homa devices",
+        "de": "Verbesserte Erkennung von G-Homa-Geräten",
+        "ru": "Улучшить обнаружение устройств G-Homa",
+        "pt": "Melhore a detecção de dispositivos G-Homa",
+        "nl": "Verbetering van de detectie van G-Homa-apparaten",
+        "fr": "Améliorer la détection des appareils G-Homa",
+        "it": "Migliora il rilevamento dei dispositivi G-Homa",
+        "es": "Mejora la detección de dispositivos G-Homa",
+        "pl": "Popraw wykrywanie urządzeń G-Homa",
+        "uk": "Покращено виявлення пристроїв G-Homa",
+        "zh-cn": "改进G-Homa设备的检测"
+      },
+      "0.4.0": {
+        "en": "Avoid overwriting the name of existing objects.",
+        "de": "Überschreiben des Namens existierender Objekte wird vermieden.",
+        "ru": "Избегайте перезаписи имен существующих объектов.",
+        "pt": "Evite sobrescrever o nome dos objetos existentes.",
+        "nl": "Vermijd het overschrijven van de naam van bestaande objecten.",
+        "fr": "Évitez d'écraser le nom des objets existants.",
+        "it": "Evita di sovrascrivere il nome di oggetti esistenti.",
+        "es": "Evite sobrescribir el nombre de los objetos existentes.",
+        "pl": "Unikaj nadpisywania nazw istniejących obiektów.",
+        "uk": "Уникнення перезапису назв наявних об'єктів.",
+        "zh-cn": "避免覆盖现有对象的名称。"
+      },
+      "0.3.2": {
+        "en": "Less strict check for the creation of energy measurement states.",
+        "de": "Überprüfung für die Erstellung von Energiemessungs-States ist weniger strikt.",
+        "ru": "Менее строгая проверка для создания состояний измерения энергии.",
+        "pt": "Verificação menos rigorosa para a criação de estados de medição de energia.",
+        "nl": "Minder strikte controle voor het creëren van energiemeetstatussen.",
+        "fr": "Contrôle moins strict de la création d'états de mesure d'énergie.",
+        "it": "Controllo meno rigoroso per la creazione di stati di misurazione dell'energia.",
+        "es": "Control menos estricto para la creación de estados de medición de energía.",
+        "pl": "Mniej rygorystyczna kontrola tworzenia stanów pomiaru energii.",
+        "uk": "Менш сувора перевірка під час створення станів вимірювання енергії.",
+        "zh-cn": "不太严格地检查是否创建了能量测量状态。"
+      }
     },
-    "native": {
-        "wifiKey": "",
-        "serverPort": 50000,
-        "networkInterfaceIndex": 0,
-        "serverIP": "",
-        "configureOnly": ""
+    "desc": {
+      "en": "Control G-Homa WiFi plugs",
+      "de": "Steuerung von G-Homa WLAN-Steckdosen",
+      "ru": "Управление WiFi-розетками G-Homa",
+      "pt": "Controle os plugues WiFi G-Homa",
+      "nl": "Bedien G-Homa WiFi-stekkers",
+      "fr": "Contrôler les prises WiFi G-Homa",
+      "it": "Controlla le prese WiFi G-Homa",
+      "es": "Controla los enchufes WiFi G-Homa",
+      "pl": "Kontroluj wtyczki G-Homa WiFi",
+      "uk": "Керування Wi-Fi розетками G-Homa",
+      "zh-cn": "控制G-Homa WiFi插头"
     },
-    "protectedNative": [
-        "wifiKey"
+    "authors": [
+      "AlCalzone <d.griesel@gmx.net>",
+      "iobroker-community-adapters <iobroker-community-adapters@gmx.de>"
     ],
-    "encryptedNative": [
-        "wifiKey"
+    "platform": "Javascript/Node.js",
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    },
+    "mode": "daemon",
+    "icon": "g-homa.png",
+    "enabled": true,
+    "extIcon": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.g-homa/master/admin/g-homa.png",
+    "keywords": [
+      "g-homa"
     ],
-    "objects": [],
-    "instanceObjects": [
-        {
-            "_id": "info",
-            "type": "channel",
-            "common": {
-                "name": "Adapter-Information"
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.connection",
-            "type": "state",
-            "common": {
-                "role": "indicator.connected",
-                "name": "Whether the adapter is listening for connections",
-                "type": "boolean",
-                "read": true,
-                "write": false,
-                "def": false
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.inclusionOn",
-            "type": "state",
-            "common": {
-                "role": "state",
-                "name": "Inclusion mode activated",
-                "desc": "If inclusion mode is on or off",
-                "type": "boolean",
-                "read": true,
-                "write": false
-            },
-            "native": {}
-        }
-    ]
+    "readme": "https://github.com/iobroker-community-adapters/ioBroker.g-homa/blob/master/README.md",
+    "loglevel": "info",
+    "tier": 2,
+    "type": "iot-systems",
+    "connectionType": "local",
+    "dataSource": "push",
+    "messagebox": true,
+    "compact": true,
+    "nogit": true,
+    "dependencies": [
+      {
+        "js-controller": ">=7.2.5"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=8.3.5"
+      }
+    ],
+    "titleLang": {
+      "en": "G-Homa WiFi plugs",
+      "de": "G-Homa WiFi plugs",
+      "ru": "G-Homa WiFi plugs",
+      "pt": "G-Homa WiFi plugs",
+      "nl": "G-Homa WiFi plugs",
+      "fr": "G-Homa WiFi plugs",
+      "it": "G-Homa WiFi plugs",
+      "es": "G-Homa WiFi plugs",
+      "pl": "G-Homa WiFi plugs",
+      "uk": "G-Homa WiFi plugs",
+      "zh-cn": "G-Homa WiFi plugs"
+    },
+    "adminUI": {
+      "config": "json"
+    }
+  },
+  "native": {
+    "wifiKey": "",
+    "serverPort": 50000,
+    "networkInterfaceIndex": 0,
+    "serverIP": "",
+    "configureOnly": ""
+  },
+  "protectedNative": [
+    "wifiKey"
+  ],
+  "encryptedNative": [
+    "wifiKey"
+  ],
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Adapter-Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "role": "indicator.connected",
+        "name": "Whether the adapter is listening for connections",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.inclusionOn",
+      "type": "state",
+      "common": {
+        "role": "state",
+        "name": "Inclusion mode activated",
+        "desc": "If inclusion mode is on or off",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    }
+  ]
 }
