@@ -9,5 +9,10 @@
     "Inclusion mode": "添加模式",
     "please wait...": "请稍候...",
     "inactive": "未激活",
-    "Please enter the WiFi key!": "请输入 WiFi 密钥！"
+    "Please enter the WiFi key!": "请输入 WiFi 密钥！",
+    "Server IP for the plugs": "插座使用的服务器 IP",
+    "Only needed if the plugs cannot reach the IP of the network interface, e.g. in Docker. Empty: the IP of the selected network interface": "仅当插座无法访问网络接口的 IP 时需要，例如在 Docker 中。留空：使用所选网络接口的 IP",
+    "Please enter an IPv4 address": "请输入 IPv4 地址",
+    "Configure only these plugs": "仅配置这些插座",
+    "IP or MAC addresses, separated by commas. Empty: every G-Homa plug found in the network is pointed to this server": "IP 或 MAC 地址，用逗号分隔。留空：网络中找到的所有 G-Homa 插座都指向此服务器"
 }

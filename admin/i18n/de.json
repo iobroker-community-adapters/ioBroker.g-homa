@@ -9,5 +9,10 @@
     "Inclusion mode": "Anlernmodus",
     "please wait...": "Bitte warten...",
     "inactive": "inaktiv",
-    "Please enter the WiFi key!": "Bitte den WLAN-Schlüssel eingeben!"
+    "Please enter the WiFi key!": "Bitte den WLAN-Schlüssel eingeben!",
+    "Server IP for the plugs": "Server-IP für die Steckdosen",
+    "Only needed if the plugs cannot reach the IP of the network interface, e.g. in Docker. Empty: the IP of the selected network interface": "Nur nötig, wenn die Steckdosen die IP der Netzwerkschnittstelle nicht erreichen, z. B. in Docker. Leer: die IP der gewählten Netzwerkschnittstelle",
+    "Please enter an IPv4 address": "Bitte eine IPv4-Adresse eingeben",
+    "Configure only these plugs": "Nur diese Steckdosen konfigurieren",
+    "IP or MAC addresses, separated by commas. Empty: every G-Homa plug found in the network is pointed to this server": "IP- oder MAC-Adressen, durch Kommas getrennt. Leer: jede im Netzwerk gefundene G-Homa-Steckdose wird auf diesen Server umgestellt"
 }

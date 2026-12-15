@@ -9,5 +9,10 @@
     "Inclusion mode": "Mode d'inclusion",
     "please wait...": "merci de patienter...",
     "inactive": "inactif",
-    "Please enter the WiFi key!": "Veuillez entrer la clé WiFi !"
+    "Please enter the WiFi key!": "Veuillez entrer la clé WiFi !",
+    "Server IP for the plugs": "IP du serveur pour les prises",
+    "Only needed if the plugs cannot reach the IP of the network interface, e.g. in Docker. Empty: the IP of the selected network interface": "Nécessaire uniquement si les prises ne peuvent pas joindre l'IP de l'interface réseau, par ex. dans Docker. Vide : l'IP de l'interface réseau sélectionnée",
+    "Please enter an IPv4 address": "Veuillez saisir une adresse IPv4",
+    "Configure only these plugs": "Configurer uniquement ces prises",
+    "IP or MAC addresses, separated by commas. Empty: every G-Homa plug found in the network is pointed to this server": "Adresses IP ou MAC, séparées par des virgules. Vide : chaque prise G-Homa trouvée sur le réseau est redirigée vers ce serveur"
 }

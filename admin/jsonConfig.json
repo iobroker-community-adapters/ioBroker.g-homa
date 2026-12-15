@@ -52,6 +52,31 @@
             "lg": 3,
             "xl": 3
         },
+        "serverIP": {
+            "type": "text",
+            "label": "Server IP for the plugs",
+            "help": "Only needed if the plugs cannot reach the IP of the network interface, e.g. in Docker. Empty: the IP of the selected network interface",
+            "validator": "!data.serverIP || /^\\s*\\d{1,3}(\\.\\d{1,3}){3}\\s*$/.test(data.serverIP)",
+            "validatorErrorText": "Please enter an IPv4 address",
+            "validatorNoSaveOnError": true,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 4,
+            "lg": 3,
+            "xl": 3
+        },
+        "configureOnly": {
+            "type": "text",
+            "label": "Configure only these plugs",
+            "help": "IP or MAC addresses, separated by commas. Empty: every G-Homa plug found in the network is pointed to this server",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 8,
+            "lg": 6,
+            "xl": 6
+        },
         "_devicesHeader": {
             "type": "header",
             "text": "Manage devices",

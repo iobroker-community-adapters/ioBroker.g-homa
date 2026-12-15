@@ -18,6 +18,16 @@ declare global {
              * The old HTML dialog stored it as a string, so existing instances may still hold one.
              */
             networkInterfaceIndex: number;
+            /**
+             * IPv4 address the plugs are pointed to instead of the one of the network interface (#24),
+             * e.g. the address of the Docker host. Empty: the address of the network interface.
+             */
+            serverIP: string;
+            /**
+             * IP or MAC addresses of the plugs the adapter reconfigures on start, separated by commas (#26).
+             * Empty: every plug found in the network. Plugs found by an inclusion are always configured.
+             */
+            configureOnly: string;
         }
     }
 }

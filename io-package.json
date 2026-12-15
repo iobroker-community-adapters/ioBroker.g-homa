@@ -251,7 +251,9 @@
     "native": {
         "wifiKey": "",
         "serverPort": 50000,
-        "networkInterfaceIndex": 0
+        "networkInterfaceIndex": 0,
+        "serverIP": "",
+        "configureOnly": ""
     },
     "protectedNative": [
         "wifiKey"

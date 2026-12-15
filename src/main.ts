@@ -1,7 +1,7 @@
 ﻿import * as utils from '@iobroker/adapter-core';
 import { Discovery, Manager, Server, type GHomaOptions, type Plug, type ServerAddress } from 'g-homa';
 
-import { getOwnIpAddresses } from './lib/network';
+import { getOwnIpAddresses, isIPv4, normalizeMac, parseAddressList, type AddressList } from './lib/network';
 import { ENERGY_MEASUREMENTS, type KnownPlug, type MessageResponse, type SelectItem } from './lib/types';
 
 // some predefined responses so we only have to define them once
@@ -63,7 +63,10 @@ class GHomaAdapter extends utils.Adapter {
     private discovery: Discovery | null = null;
     private inclusionOn = false;
     private gHomaOptions: GHomaOptions = {};
+    /** The IP the plugs are pointed to: the one of the network interface or `native.serverIP` */
     private ownIP = '';
+    /** The plugs configured on start (`native.configureOnly`); null: all plugs found in the network */
+    private configureOnly: AddressList | null = null;
     private readonly plugs: Record<string, KnownPlug> = {};
     private unloaded = false;
 
@@ -96,6 +99,23 @@ class GHomaAdapter extends utils.Adapter {
             return;
         }
         this.ownIP = ownIP;
+        // e.g. in Docker the plugs cannot reach the IP of the network interface (#24)
+        const serverIP = String(this.config.serverIP ?? '').trim();
+        if (serverIP && isIPv4(serverIP)) {
+            this.ownIP = serverIP;
+        } else if (serverIP) {
+            this.log.error(`Invalid server IP "${serverIP}": the plugs are pointed to ${ownIP}`);
+        }
+
+        // Without any entry all plugs are configured. With entries only the valid ones count, even if none is
+        // valid: a typo must not lead to all plugs in the network being reconfigured (#26).
+        const configureOnly = parseAddressList(this.config.configureOnly);
+        for (const entry of configureOnly.invalid) {
+            this.log.warn(`"${entry}" in "Configure only these plugs" is neither an IPv4 nor a MAC address`);
+        }
+        if (configureOnly.ips.length || configureOnly.macs.length || configureOnly.invalid.length) {
+            this.configureOnly = configureOnly;
+        }
 
         // bekannte Plugs einlesen
         await this.readPlugs();
@@ -376,14 +396,26 @@ class GHomaAdapter extends utils.Adapter {
         const serverPort = this.serverAddress!.port;
         let promises: Promise<boolean>[];
         if (ipAddresses?.length) {
-            // configure specific plugs
+            // configure specific plugs: the ones just included, whatever `configureOnly` says
             promises = ipAddresses.map(ip => manager.configurePlug(ip, this.ownIP, serverPort));
         } else {
             // configure all plugs
             this.log.info('searching plugs');
             // die Steckdosen zu suchen
-            const activePlugs = await manager.findAllPlugs();
+            let activePlugs = await manager.findAllPlugs();
+            const configureOnly = this.configureOnly;
+            if (configureOnly) {
+                activePlugs = activePlugs.filter(plug => {
+                    const selected =
+                        configureOnly.ips.includes(plug.ip) || configureOnly.macs.includes(normalizeMac(plug.mac));
+                    if (!selected) {
+                        this.log.info(`Plug ${plug.ip} (MAC ${plug.mac}) is not in "Configure only these plugs"`);
+                    }
+                    return selected;
+                });
+            }
             // und zu konfigurieren
+            this.log.debug(`Pointing ${activePlugs.length} plug(s) to ${this.ownIP}:${serverPort}`);
             promises = activePlugs.map(addr => manager.configurePlug(addr.ip, this.ownIP, serverPort));
         }
         await Promise.all(promises);

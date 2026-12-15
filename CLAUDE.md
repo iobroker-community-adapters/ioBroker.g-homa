@@ -18,6 +18,7 @@ npm run lint                              # eslint (@iobroker/eslint-config, fla
 npx eslint -c eslint.config.mjs --fix src # autofix + prettier formatting
 
 npm run test:package                      # validates package.json / io-package.json / admin JSON (fast)
+npm run test:unit                         # mocha tests of src/lib helpers, run against build/ (build first)
 npm run test:integration                  # starts a real js-controller + adapter instance
 npm run translate                         # fills admin/i18n/*.json from en.json
 npm run release-patch                     # @alcalzone/release-script, moves README changelog into io-package news
@@ -33,7 +34,7 @@ There is deliberately **no `prepare` script** — `npm ci`/`npm install` does no
 | --- | --- |
 | `src/main.ts` | the whole adapter: one `GHomaAdapter extends utils.Adapter` class |
 | `src/setup.ts` | standalone CLI (`node build/setup.js include|configure …`) to include/configure plugs without ioBroker |
-| `src/lib/network.ts` | `getOwnIpAddresses()` — the list `native.networkInterfaceIndex` indexes into |
+| `src/lib/network.ts` | `getOwnIpAddresses()` — the list `native.networkInterfaceIndex` indexes into; `isIPv4()`, `normalizeMac()`, `parseAddressList()` for `serverIP`/`configureOnly` |
 | `src/lib/types.ts` | `KnownPlug`, message response shapes, `ENERGY_MEASUREMENTS` |
 | `src/lib/adapter-config.d.ts` | augments `ioBroker.AdapterConfig` |
 | `admin/jsonConfig.json` | the configuration dialog |
@@ -44,9 +45,9 @@ There is deliberately **no `prepare` script** — `npm ci`/`npm install` does no
 
 1. `migrateWifiKey()`: a WiFi key still stored in plain text (up to 0.5.3) is encrypted once, see below.
 2. `info.inclusionOn` is reset to `false`.
-3. The own IP is `getOwnIpAddresses()[networkInterfaceIndex]`. An invalid index logs an error and the adapter stays idle. The same index goes into `GHomaOptions` for `Manager`/`Discovery`, which pick the broadcast address by it — the order of the list must not change.
+3. The own IP is `getOwnIpAddresses()[networkInterfaceIndex]`. An invalid index logs an error and the adapter stays idle. The same index goes into `GHomaOptions` for `Manager`/`Discovery`, which pick the broadcast address by it — the order of the list must not change. A valid `native.serverIP` replaces the IP the plugs are pointed to (#24, e.g. the Docker host), not the interface used for the broadcasts. `native.configureOnly` (IP/MAC list, #26) is parsed here; once it has any entry, only plugs matching a valid one are configured — a typo must not reconfigure every plug in the network.
 4. `readPlugs()` restores known plugs from the `device` objects (`native.type/firmware/shortmac/mac`) and their `info.*` states; a plug counts as online if `info.lastSeen` is younger than 60 s.
-5. `Server(serverPort)` starts; on `server started` the adapter runs `configurePlugs()`: a `Manager` broadcasts `findAllPlugs()` and points every plug at `ownIP:serverPort`.
+5. `Server(serverPort)` starts; on `server started` the adapter runs `configurePlugs()`: a `Manager` broadcasts `findAllPlugs()` and points every plug at `ownIP:serverPort` (only the ones in `configureOnly`, if set). Plugs found by an inclusion are always configured.
 
 `wifiKey` is listed in `protectedNative` and `encryptedNative`: admin decrypts it for the dialog and encrypts it on save, js-controller decrypts it into `this.config`. The adapter itself never reads `this.config.wifiKey` — the dialog sends the key with the `inclusion` message. Up to 0.5.3 the key was stored in plain text, which the decryption would turn into garbage; `migrateWifiKey()` reads the raw instance object and, if the key lacks the `$/aes-192-cbc:` prefix, writes it back encrypted (js-controller then restarts the instance once). A system secret that is not 48 hex digits makes js-controller and admin fall back to the legacy format without a prefix; then a plain key cannot be told from an encrypted one and nothing is migrated.
 

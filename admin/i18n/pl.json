@@ -9,5 +9,10 @@
     "Inclusion mode": "Tryb dołączania",
     "please wait...": "proszę czekać...",
     "inactive": "nieaktywny",
-    "Please enter the WiFi key!": "Proszę wpisać klucz WiFi!"
+    "Please enter the WiFi key!": "Proszę wpisać klucz WiFi!",
+    "Server IP for the plugs": "IP serwera dla gniazdek",
+    "Only needed if the plugs cannot reach the IP of the network interface, e.g. in Docker. Empty: the IP of the selected network interface": "Potrzebne tylko wtedy, gdy gniazdka nie mogą osiągnąć IP interfejsu sieciowego, np. w Dockerze. Puste: IP wybranego interfejsu sieciowego",
+    "Please enter an IPv4 address": "Wprowadź adres IPv4",
+    "Configure only these plugs": "Konfiguruj tylko te gniazdka",
+    "IP or MAC addresses, separated by commas. Empty: every G-Homa plug found in the network is pointed to this server": "Adresy IP lub MAC oddzielone przecinkami. Puste: każde gniazdko G-Homa znalezione w sieci zostanie przekierowane na ten serwer"
 }

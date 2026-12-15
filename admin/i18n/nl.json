@@ -9,5 +9,10 @@
     "Inclusion mode": "Inclusiemodus",
     "please wait...": "even geduld...",
     "inactive": "inactief",
-    "Please enter the WiFi key!": "Voer de WiFi-sleutel in!"
+    "Please enter the WiFi key!": "Voer de WiFi-sleutel in!",
+    "Server IP for the plugs": "Server-IP voor de stekkers",
+    "Only needed if the plugs cannot reach the IP of the network interface, e.g. in Docker. Empty: the IP of the selected network interface": "Alleen nodig als de stekkers het IP van de netwerkinterface niet kunnen bereiken, bijv. in Docker. Leeg: het IP van de gekozen netwerkinterface",
+    "Please enter an IPv4 address": "Voer een IPv4-adres in",
+    "Configure only these plugs": "Alleen deze stekkers configureren",
+    "IP or MAC addresses, separated by commas. Empty: every G-Homa plug found in the network is pointed to this server": "IP- of MAC-adressen, gescheiden door komma’s. Leeg: elke in het netwerk gevonden G-Homa-stekker wordt naar deze server omgezet"
 }

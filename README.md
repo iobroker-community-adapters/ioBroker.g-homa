@@ -30,6 +30,8 @@ This adapter would not have been possible without the great work of @AlCalzone (
 - (bluefox) The command server is not started any more if the adapter was stopped during its start
 - (bluefox) The WiFi key is stored encrypted now. A key stored in plain text is encrypted when the adapter starts for the first time after the update, so start it once before you open its configuration
 - (bluefox) New state `info.unreach` per plug with the role `indicator.maintenance.unreach`, the inverse of `info.alive` (#88)
+- (bluefox) New option "Server IP for the plugs" for installations where the plugs cannot reach the IP of the network interface, e.g. Docker (#24)
+- (bluefox) New option "Configure only these plugs": IP or MAC addresses of the plugs the adapter points to itself on start; empty means all plugs as before (#26)
 - (bluefox) `setup.js`: `--ignore`/`--restore` work, numeric WiFi keys keep leading zeros, `--interface` is optional again
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now

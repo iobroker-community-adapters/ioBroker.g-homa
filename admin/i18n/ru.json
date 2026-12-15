@@ -9,5 +9,10 @@
     "Inclusion mode": "Режим добавления",
     "please wait...": "пожалуйста, подождите...",
     "inactive": "неактивен",
-    "Please enter the WiFi key!": "Пожалуйста, введите ключ WiFi!"
+    "Please enter the WiFi key!": "Пожалуйста, введите ключ WiFi!",
+    "Server IP for the plugs": "IP-адрес сервера для розеток",
+    "Only needed if the plugs cannot reach the IP of the network interface, e.g. in Docker. Empty: the IP of the selected network interface": "Нужно, только если розетки не могут достучаться до IP сетевого интерфейса, например в Docker. Пусто: IP выбранного сетевого интерфейса",
+    "Please enter an IPv4 address": "Введите адрес IPv4",
+    "Configure only these plugs": "Настраивать только эти розетки",
+    "IP or MAC addresses, separated by commas. Empty: every G-Homa plug found in the network is pointed to this server": "IP- или MAC-адреса через запятую. Пусто: все найденные в сети розетки G-Homa перенаправляются на этот сервер"
 }
