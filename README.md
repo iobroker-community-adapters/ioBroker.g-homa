@@ -9,7 +9,16 @@
 **Tests:** ![Test and Release](https://github.com/iobroker-community-adapters/ioBroker.g-homa/workflows/Test%20and%20Release/badge.svg)
 
 ioBroker adapter for G-Homa Wifi plugs. Provides a local command server so the plugs don't phone home anymore.
-The inclusion of plugs has to be performed with the app for now, but will soon be supported over ioBroker on WiFi-enabled devices.
+On start the adapter searches the network for G-Homa plugs and points them to this server.
+
+## Configuration
+- **Server port**: TCP port of the local command server the plugs connect to (default 50000).
+- **WiFi key**: needed to include new plugs (button "add device"). It is stored encrypted.
+- **Network Interface**: the interface whose network is searched for plugs, if the host has several.
+- **Server IP for the plugs**: only needed if the plugs cannot reach the IP of the network interface, e.g. if ioBroker runs in Docker: enter the IP of the Docker host.
+- **Configure only these plugs**: IP or MAC addresses, separated by commas. Only these plugs are pointed to the adapter on start; empty means all plugs found in the network.
+
+Every plug gets the states `state` (switch), `info.alive`/`info.unreach`, `info.lastSeen`, `info.ip`, `info.port` and `lastSwitchSource`, plugs with energy measurement also `voltage`, `current`, `power` and `powerFactor`.
 
 ## Credits
 This adapter would not have been possible without the great work of @AlCalzone (https://github.com/alcalzone), who created the previous releases of this adapter.
@@ -59,33 +68,7 @@ This adapter would not have been possible without the great work of @AlCalzone (
 ### 0.3.1 (2018-06-19)
 * (AlCalzone) Reduce rewriting of state objects. This limits log spam when a history adapter is active on this adapter's states.
 
-### 0.3.0 (2018-01-28)
-* (AlCalzone) Support for multiple network interfaces
-
-### 0.2.0 (2018-01-11)
-* (AlCalzone) Experimental support for plugs with energy measurement
-
-### 0.1.2
-* (AlCalzone) Fixed bug with inclusion in admin UI
-
-### 0.1.1
-* (AlCalzone) Fixed errors on NodeJS 4.x
-
-### 0.1.0
-* (AlCalzone) Added device management functions
-* (AlCalzone) Fix alive/dead detection
-
-### 0.0.4
-* (AlCalzone) Fix reconnection of plugs after power loss
-
-### 0.0.3
-* (Apollon77) Updated adapter testing
-
-### 0.0.2
-* (AlCalzone) Improved support for older NodeJS versions
-
-### 0.0.1
-* (AlCalzone) initial release
+Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 
 ## License
 The MIT License (MIT)

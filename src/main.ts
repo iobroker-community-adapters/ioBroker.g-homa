@@ -1,4 +1,4 @@
-﻿import * as utils from '@iobroker/adapter-core';
+import * as utils from '@iobroker/adapter-core';
 import { Discovery, Manager, Server, type GHomaOptions, type Plug, type ServerAddress } from 'g-homa';
 
 import { getOwnIpAddresses, isIPv4, normalizeMac, parseAddressList, type AddressList } from './lib/network';
