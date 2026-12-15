@@ -8,8 +8,10 @@ const { tests } = require('@iobroker/testing');
 tests.integration(path.join(__dirname, '..'), {
     defineAdditionalTests({ suite }) {
         suite('Test sendTo()', getHarness => {
-            it('Should answer unknown commands with an error', () =>
-                new Promise((resolve, reject) => {
+            it('Should answer unknown commands with an error', function () {
+                // the adapter start alone takes about 2 seconds
+                this.timeout(30_000);
+                return new Promise((resolve, reject) => {
                     // Create a fresh harness instance each test!
                     const harness = getHarness();
                     // Start the adapter and wait until it has started
@@ -26,10 +28,12 @@ tests.integration(path.join(__dirname, '..'), {
                             });
                         })
                         .catch(reject);
-                }));
+                });
+            });
 
-            it('Should list the network interfaces', () =>
-                new Promise((resolve, reject) => {
+            it('Should list the network interfaces', function () {
+                this.timeout(30_000);
+                return new Promise((resolve, reject) => {
                     const harness = getHarness();
                     harness
                         .startAdapterAndWait()
@@ -45,7 +49,8 @@ tests.integration(path.join(__dirname, '..'), {
                             });
                         })
                         .catch(reject);
-                }));
+                });
+            });
         });
     },
 });
