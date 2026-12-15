@@ -23,6 +23,12 @@ This adapter would not have been possible without the great work of @AlCalzone (
 ### **WORK IN PROGRESS**
 - (bluefox) The adapter was refactored to TypeScript and JsonConfig
 - (bluefox) The adapter can only be installed from npm now, not directly from GitHub
+- (bluefox) Plugs found by the inclusion are configured immediately, not only after the next adapter restart
+- (bluefox) A second inclusion is refused while one is still running
+- (bluefox) The selected network interface is saved by the configuration dialog
+- (bluefox) The adapter no longer redirects the console output and no longer exits the whole process on errors (compact mode)
+- (bluefox) The command server is not started any more if the adapter was stopped during its start
+- (bluefox) `setup.js`: `--ignore`/`--restore` work, numeric WiFi keys keep leading zeros, `--interface` is optional again
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now
 - (copilot) Adapter requires Node.js >= 22.19.0 now

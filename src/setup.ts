@@ -2,7 +2,8 @@
 import { Discovery, Manager, type GHomaOptions } from 'g-homa';
 import minimist from 'minimist';
 
-const argv = minimist(process.argv.slice(2));
+// keep these as strings: a numeric WiFi key or MAC must not lose leading zeros
+const argv = minimist(process.argv.slice(2), { string: ['psk', 'server', 'ignore', 'restore'] });
 
 function printUsage(): void {
     console.log('usage: node setup.js <command> [options]');
@@ -78,10 +79,9 @@ async function configure(options: GHomaOptions | undefined): Promise<void> {
     console.log('configuring plugs...');
     // do the work
     const promises = plugs.map((p): Promise<boolean | undefined> => {
-        // NOTE: `in` checks the indexes of the arrays, not the MAC addresses
-        if (p.mac in ignoredMacs) {
+        if (ignoredMacs.includes(p.mac)) {
             // don't care
-        } else if (p.mac in restoredMacs) {
+        } else if (restoredMacs.includes(p.mac)) {
             // reset this plug
             return manager.restorePlug(p.ip);
         } else if ('server' in argv && 'port' in argv) {

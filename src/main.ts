@@ -44,6 +44,7 @@ class GHomaAdapter extends utils.Adapter {
     private gHomaOptions: GHomaOptions = {};
     private ownIP = '';
     private readonly plugs: Record<string, KnownPlug> = {};
+    private unloaded = false;
 
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({ ...options, name: 'g-homa' });
@@ -52,28 +53,9 @@ class GHomaAdapter extends utils.Adapter {
         this.on('stateChange', (id, state) => this.onStateChange(id, state));
         this.on('message', obj => this.onMessage(obj));
         this.on('unload', callback => this.onUnload(callback));
-
-        // Unbehandelte Fehler tracen
-        process.on('unhandledRejection', (err: Error) => {
-            this.log.error(`unhandled promise rejection: ${err.message}`);
-            if (err.stack != null) {
-                this.log.error(`> stack: ${err.stack}`);
-            }
-        });
-        process.on('uncaughtException', (err: Error) => {
-            this.log.error(`unhandled exception:${err.message}`);
-            if (err.stack != null) {
-                this.log.error(`> stack: ${err.stack}`);
-            }
-            process.exit(1);
-        });
     }
 
     private async onReady(): Promise<void> {
-        // redirect console output
-        console.log = (msg: unknown) => this.log.debug(`STDOUT > ${String(msg)}`);
-        console.error = (msg: unknown) => this.log.error(`STDERR > ${String(msg)}`);
-
         // Objekte zurücksetzen
         await this.setStateAsync('info.inclusionOn', false, true);
 
@@ -93,6 +75,10 @@ class GHomaAdapter extends utils.Adapter {
 
         // Server zuerst starten, damit wir den Port kennen
         await this.setStateAsync('info.connection', false, true);
+        if (this.unloaded) {
+            // stopped while the plugs were read: a server started now would never be closed
+            return;
+        }
         this.log.info('starting server...');
         // The old HTML dialog stored the port as a string. Without a valid port the server listens on a random one.
         const port = parseInt(String(this.config.serverPort), 10);
@@ -225,8 +211,12 @@ class GHomaAdapter extends utils.Adapter {
                     respond(RESPONSES.COMMAND_RUNNING);
                     return;
                 }
-                await this.startInclusion((obj.message as { psk: string }).psk);
-                respond(RESPONSES.ACK);
+                try {
+                    await this.startInclusion((obj.message as { psk: string }).psk);
+                    respond(RESPONSES.ACK);
+                } catch (e) {
+                    respond({ error: (e as Error).message });
+                }
                 return;
 
             case 'getIPAddresses':
@@ -259,19 +249,31 @@ class GHomaAdapter extends utils.Adapter {
     }
 
     private async startInclusion(psk: string): Promise<void> {
-        await this.setStateAsync('info.inclusionOn', true, true);
-        const discovery = new Discovery(this.gHomaOptions);
+        // The flag is set here and not only by a write to info.inclusionOn, so a second request is refused
+        this.inclusionOn = true;
+        let discovery: Discovery;
+        try {
+            await this.setStateAsync('info.inclusionOn', true, true);
+            discovery = new Discovery(this.gHomaOptions);
+        } catch (e) {
+            this.inclusionOn = false;
+            await this.setStateAsync('info.inclusionOn', false, true);
+            throw e;
+        }
         this.discovery = discovery;
         discovery
-            // NOTE: `Discovery` reports the found devices as `{ [ip]: mac }`, not as an array
-            .once('inclusion finished', (devices: { ip: string }[]) => {
+            // `Discovery` reports the found devices as `{ [ip]: mac }`
+            .once('inclusion finished', (devices: Record<string, string> | undefined) => {
                 this.discovery = null;
+                this.inclusionOn = false;
                 this.setStateAsync('info.inclusionOn', false, true)
                     .then(() => {
                         // do something with included devices
                         discovery.close();
-                        if (devices && devices.length > 0) {
-                            this.configurePlugs(devices.map(d => d.ip));
+                        const ipAddresses = Object.keys(devices || {});
+                        if (ipAddresses.length > 0) {
+                            this.log.info(`Included ${ipAddresses.length} plug(s): ${ipAddresses.join(', ')}`);
+                            this.configurePlugs(ipAddresses);
                         }
                     })
                     .catch(e => this.log.error(`Cannot finish the inclusion: ${(e as Error).message}`));
@@ -284,6 +286,7 @@ class GHomaAdapter extends utils.Adapter {
 
     // is called when adapter shuts down - callback has to be called under any circumstances!
     private onUnload(callback: () => void): void {
+        this.unloaded = true;
         for (const closable of [this.server, this.manager, this.discovery]) {
             try {
                 closable?.close();
@@ -295,6 +298,9 @@ class GHomaAdapter extends utils.Adapter {
     }
 
     private configurePlugs(ipAddresses?: string[]): void {
+        if (this.unloaded) {
+            return;
+        }
         const manager = new Manager(this.gHomaOptions);
         this.manager = manager;
         manager.once('ready', () => {
@@ -602,7 +608,8 @@ class GHomaAdapter extends utils.Adapter {
     /** Renders the list of known plugs for the configuration dialog (the table of the old HTML dialog) */
     private async getDevicesHtml(): Promise<string> {
         const devices = await this.getForeignObjectsAsync(`${this.namespace}.*`, 'device');
-        const states = await this.getForeignStatesAsync(`${this.namespace}.*.info.*`);
+        // a wildcard only at the end lets the states DB use its index
+        const states = await this.getForeignStatesAsync(`${this.namespace}.*`);
 
         const cell = 'padding: 4px 24px 4px 0; text-align: left';
         const rows = Object.keys(devices)
