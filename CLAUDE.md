@@ -88,4 +88,8 @@ The inclusion sets `info.inclusionOn`, starts a `Discovery` and sends the WiFi k
 
 ## Release flow
 
-Changelog lives in `README.md` under the `### **WORK IN PROGRESS**` placeholder; `release-script` (config in `.releaseconfig.json`, plugins `iobroker`, `license`, `manual-review`) moves it into `io-package.json` `common.news`. CI (`.github/workflows/test-and-release.yml`) type-checks and lints (`ioBroker/testing-action-check`), then runs the adapter tests on Node 22/24/26 × Linux/Windows/macOS with `build: true`. Pushing a `v*` tag publishes to npm via trusted publishing.
+Changelog lives in `README.md` under the `### **WORK IN PROGRESS**` placeholder; `release-script` (config in `.releaseconfig.json`, plugins `iobroker`, `license`, `manual-review`) moves it into `io-package.json` `common.news`. CI (`.github/workflows/test-and-release.yml`) type-checks and lints (`ioBroker/testing-action-check`), then runs the adapter tests on Node 22/24/26 × Linux/Windows with `build: true` (no macOS: its runners were so scarce that jobs were cancelled after 15+ minutes in the queue and blocked the deploy). Pushing a `v*` tag publishes to npm via trusted publishing.
+
+- `manual-review` stops before the commit with an interactive "Are you done?" that hangs in a non-interactive shell. There, run `npx release-script <patch|minor|major> --yes --plugins iobroker license` (CLI `--plugins` replaces the list of the config file), after a `--dry` run, and review the release commit yourself.
+- `CHANGELOG_OLD.md` must use `##` headings, newest first: the release script moves README entries beyond the newest ones there and does not recognize `###` entries.
+- The release script writes `io-package.json` with 2-space indentation; keep it that way to avoid whole-file diffs.
