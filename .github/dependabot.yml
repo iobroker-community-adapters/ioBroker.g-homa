@@ -9,6 +9,8 @@ updates:
       timezone: 'Europe/Berlin'
       cronjob: '9 3 8 * *'
     open-pull-requests-limit: 25
+    cooldown:
+      default-days: 7
     ignore:
       - dependency-name: '@types/node'
         update-types:

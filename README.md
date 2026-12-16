@@ -28,6 +28,9 @@ This adapter would not have been possible without the great work of @AlCalzone (
 	Placeholder for next versions (this needs to be indented):
 	### __WORK IN PROGRESS__
 -->
+### **WORK IN PROGRESS**
+- (bluefox) `setup.js` ends by itself when it is done instead of terminating the process forcibly
+
 ### 1.0.0 (2026-12-15)
 - (bluefox) The adapter was refactored to TypeScript and JsonConfig
 - (bluefox) The adapter can only be installed from npm now, not directly from GitHub

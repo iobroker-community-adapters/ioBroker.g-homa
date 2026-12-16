@@ -21,9 +21,9 @@ function printUsage(): void {
     console.log('');
 }
 
+// The process is never ended forcibly: it ends by itself once the UDP socket of the library is closed.
 function fail(): void {
     printUsage();
-    process.exit();
 }
 
 function ensureArray(arrOrString: string | string[]): string[] {
@@ -57,7 +57,7 @@ function include(options: GHomaOptions | undefined): void {
                 console.log('no plugs found!');
             }
             // we're done!
-            process.exit(0);
+            discovery.close();
         })
         .once('ready', () => {
             // start inclusion
@@ -67,6 +67,14 @@ function include(options: GHomaOptions | undefined): void {
 
 async function configure(options: GHomaOptions | undefined): Promise<void> {
     const manager = new Manager(options);
+    try {
+        await configureWith(manager);
+    } finally {
+        manager.close();
+    }
+}
+
+async function configureWith(manager: Manager): Promise<void> {
     const ignoredMacs = ensureArray(argv.ignore || []);
     const restoredMacs = ensureArray(argv.restore || []);
     await new Promise<void>(resolve => manager.once('ready', () => resolve()));
@@ -92,8 +100,6 @@ async function configure(options: GHomaOptions | undefined): Promise<void> {
     });
     await Promise.all(promises);
     console.log('done!');
-    // we're done!
-    process.exit(0);
 }
 
 function main(): void {
@@ -118,7 +124,7 @@ function main(): void {
         case 'configure':
             configure(options).catch(e => {
                 console.error(`Cannot configure plugs: ${(e as Error).message}`);
-                process.exit(1);
+                process.exitCode = 1;
             });
             break;
 
